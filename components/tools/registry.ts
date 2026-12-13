@@ -14,6 +14,8 @@ import { PottingSoilCalculator } from './PottingSoilCalculator';
 import { RaisedBedSoilCalculator } from './RaisedBedSoilCalculator';
 import { SoilVolumeConverter } from './SoilVolumeConverter';
 import { SquareFootGardenPlanner } from './SquareFootGardenPlanner';
+import { GardenSoilCalculator } from './GardenSoilCalculator';
+import { FrostDateCalculator } from './FrostDateCalculator';
 
 export type ToolProps = {
   toolSlug: string;
@@ -49,4 +51,6 @@ export const toolComponents: Record<string, ToolComponent> = {
   'soil-volume-converter': SoilVolumeConverter,
   'bulk-soil-calculator': BulkSoilCalculator,
   'companion-planting-chart': CompanionPlantingChart,
+  'garden-soil-calculator': GardenSoilCalculator,
+  'frost-date-calculator': FrostDateCalculator,
 };

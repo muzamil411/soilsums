@@ -176,6 +176,28 @@ export const tools: readonly Tool[] = [
     related: ['plant-spacing-calculator', 'square-foot-garden-planner', 'planting-date-calculator'],
     published: true,
   },
+  {
+    // Built in response to Search Console: "garden soil calculator" was
+    // getting impressions with no page to land on (Dec 2026).
+    no: 'No. 16',
+    slug: 'garden-soil-calculator',
+    name: 'Garden soil calculator',
+    summary: 'Cubic feet, cubic yards, liters and bags for a bed or plot',
+    category: 'soil-and-beds',
+    related: ['bulk-soil-calculator', 'raised-bed-soil-calculator', 'soil-volume-converter'],
+    published: true,
+  },
+  {
+    // Built in response to Search Console: "frost date calculator" was
+    // getting impressions with no page to land on (Dec 2026).
+    no: 'No. 17',
+    slug: 'frost-date-calculator',
+    name: 'Frost date calculator',
+    summary: 'Season length and seed-starting dates from your frost dates',
+    category: 'timing-and-planning',
+    related: ['planting-date-calculator', 'square-foot-garden-planner', 'garden-yield-estimator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);
