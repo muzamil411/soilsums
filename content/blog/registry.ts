@@ -78,6 +78,7 @@ import HowToCareForCrotonPlant from './how-to-care-for-croton-plant.mdx';
 import HowToCareForChineseEvergreen from './how-to-care-for-chinese-evergreen.mdx';
 import HowToCareForAfricanViolet from './how-to-care-for-african-violet.mdx';
 import HowToCareForFiddleLeafFig from './how-to-care-for-fiddle-leaf-fig.mdx';
+import HowToCareForParlorPalm from './how-to-care-for-parlor-palm.mdx';
 
 /**
  * Slug to article. Static imports, so the bundler resolves every file at build
@@ -170,4 +171,5 @@ export const articleContent: Record<string, ComponentType> = {
   'how-to-care-for-chinese-evergreen': HowToCareForChineseEvergreen,
   'how-to-care-for-african-violet': HowToCareForAfricanViolet,
   'how-to-care-for-fiddle-leaf-fig': HowToCareForFiddleLeafFig,
+  'how-to-care-for-parlor-palm': HowToCareForParlorPalm,
 };
