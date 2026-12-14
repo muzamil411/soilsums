@@ -1,6 +1,6 @@
 ---
 title: 'Drip Irrigation Calculator: Run Time and Zone Flow'
-description: Drip irrigation calculator for run time and zone flow — bed size, emitters, flow per emitter and weekly water depth in, minutes per session out.
+description: 'Drip irrigation calculator: enter bed size, emitter count and GPH to get run time per session, zone flow and gallons per week. Free, with metric units.'
 heading: Drip irrigation calculator
 draft: false
 published: 2026-12-14
@@ -10,11 +10,17 @@ questionKeywords:
   - how long to run drip irrigation
   - drip emitter flow rate calculator
   - drip irrigation run time calculator
+  - drip irrigation flow rate calculator
+  - how many emitters do I need
+  - drip irrigation gallons per hour calculator
+  - how long to run drip irrigation for vegetables
 articles:
   - best-times-to-water-grass
 tools:
   - garden-watering-calculator
   - mulch-calculator
+  - plant-spacing-calculator
+  - raised-bed-soil-calculator
 faqs:
   - question: >-
       How long should I run my drip irrigation?
@@ -56,6 +62,48 @@ faqs:
       plants are full size in its example. On clay, shorter sessions also stop water pooling
       and running off before it soaks in. The calculator divides the weekly run time by the
       sessions you enter, so try both and compare.
+  - question: >-
+      How many drip emitters do I need for a bed?
+    answer: >-
+      Enough that the wetted circles overlap the root zone. Colorado State University
+      Extension locates emitters 12 inches apart in sand, 18 inches apart in loam, and
+      24 inches apart in clay, because water spreads sideways less in coarse soil. Count
+      the emitters that spacing gives your bed, enter the count here, and the zone flow
+      and run time follow. Sandy soil may need two or three emitters where clay needs
+      one or two, per the same Colorado State guidance.
+  - question: >-
+      How do I calculate drip irrigation zone flow in GPH and GPM?
+    answer: >-
+      Multiply emitter count by flow per emitter. Colorado State University Extension
+      gives the example of fifty 2 GPH emitters requiring 100 gallons per hour of zone
+      flow. Divide GPH by 60 for gallons per minute, so 100 GPH is about 1.67 GPM. The
+      calculator shows both, because emitters are rated in GPH while faucet and timer
+      specs are often in GPM.
+  - question: >-
+      How long does drip irrigation take to apply 1 inch of water?
+    answer: >-
+      It depends on emitter flow and spacing. The application rate is emitter flow in
+      GPH times 231, divided by emitter spacing times line spacing in inches. With
+      0.5 GPH emitters 12 inches apart on lines 18 inches apart, that is about
+      0.53 inches per hour, so 1 inch takes roughly 112 minutes of run time. Enter your
+      own bed and emitter count above for the exact figure for your zone.
+  - question: >-
+      Can my faucet supply the whole drip zone?
+    answer: >-
+      Test it with a bucket. Colorado State University Extension says to run the faucet
+      full force, time how many seconds it takes to fill a bucket, and divide bucket
+      gallons by seconds, then multiply by 3,600 for gallons per hour. Treat 75 percent
+      of that as the maximum flow available to one zone, and keep the zone flow from
+      this calculator under it. The same guidance limits a half-inch mainline to about
+      200 GPH and 200 feet in a single zone.
+  - question: >-
+      Is drip irrigation more efficient than sprinklers?
+    answer: >-
+      Yes, on the figures Colorado State University Extension publishes: drip exceeds
+      90 percent efficiency, whereas sprinkler systems are 50 to 70 percent efficient.
+      The same source warns that any system is only as efficient as its schedule — a
+      drip zone left running too long wastes water just like a sprinkler, which is what
+      the run time from this calculator is meant to prevent.
 ---
 
 This drip irrigation calculator works out how long to run a drip zone: enter the bed size, how
@@ -66,7 +114,7 @@ liters the bed gets each week.
 Drip advice mixes two languages — inches of water per week for the plants, gallons per hour for
 the hardware. This page converts between them, the same way extension worksheets do.
 
-## How the sum works
+## How to calculate drip irrigation run time
 
 Three steps, all arithmetic:
 
@@ -107,3 +155,78 @@ Split across 7 daily sessions instead, that is about 16 minutes a day — the UC
 the same example to 17. A [mulch layer](/tools/mulch-calculator/) over the line slows evaporation
 and protects the tubing from sunlight, per the same UC guidance, so the depth you apply lasts
 longer.
+
+## Drip emitter flow rate and application rate
+
+Emitters are sold by flow rate, and the rating printed on the label — 0.5 GPH in the
+UC example bed above — is the number this drip irrigation calculator needs. What that flow means for the
+bed is the **application rate**: how fast the depth of water rises, in inches per hour.
+For emitters on a regular grid it is emitter flow × 231 ÷ (emitter spacing × line
+spacing), with spacings in inches — 231 is the cubic inches in a gallon, so this is
+arithmetic, not a rule of thumb:
+
+| Emitter flow | Emitter spacing | Line spacing | Application rate | Run time for 1 inch |
+| ------------ | --------------- | ------------ | ---------------- | ------------------- |
+| 0.5 GPH      | 12 in           | 12 in        | 0.80 in/hr       | about 75 minutes    |
+| 0.5 GPH      | 12 in           | 18 in        | 0.53 in/hr       | about 112 minutes   |
+| 0.5 GPH      | 12 in           | 24 in        | 0.40 in/hr       | about 150 minutes   |
+| 1 GPH        | 12 in           | 18 in        | 1.07 in/hr       | about 56 minutes    |
+| 1 GPH        | 18 in           | 24 in        | 0.53 in/hr       | about 112 minutes   |
+| 2 GPH        | 18 in           | 24 in        | 1.07 in/hr       | about 56 minutes    |
+
+That is why drip run times are measured in tens of minutes, not the few minutes a
+sprinkler needs: half-gallon emitters on a typical vegetable-bed grid apply roughly
+half an inch an hour. If your timer sessions look long, that is normal drip behavior,
+not a fault.
+
+## How many emitters, and how far apart?
+
+Emitter count is the input people guess at, and spacing is how you count it honestly.
+**Colorado State University Extension** locates emitters **12 inches apart in sand,
+18 inches apart in loam, and 24 inches apart in clay**, because water spreads sideways
+less in coarse soil; sandy ground may need two or three emitters where clay needs one
+or two. In-line emitter tubing is sold at preset spacings — typically 6, 12, or
+24 inches in quarter-inch tubing, per the same source — so count the emitters on the
+line you actually laid. The [plant spacing calculator](/tools/plant-spacing-calculator/)
+gives the plant count for the bed, which is the other honest way to count: one or two
+emitters per plant, times the plants.
+
+## Zone flow: will the faucet keep up?
+
+Zone flow is emitter count × flow per emitter, and it has to fit what the faucet and
+the mainline can deliver. **Colorado State University Extension** works the example of
+fifty 2 GPH emitters requiring 100 GPH, limits a half-inch mainline to about **200 GPH
+and 200 feet in a single zone**, and gives the bucket test for the faucet: run it full
+force, time the seconds to fill a bucket, divide bucket gallons by seconds and
+multiply by 3,600 for GPH, then treat **75 percent** of that as the maximum available
+to one zone. If the zone flow this calculator shows is over that figure, split the bed
+into two zones rather than accepting weak flow at the far emitters. Divide GPH by 60
+when a timer or faucet spec is quoted in gallons per minute.
+
+## Scheduling: sessions, seasons, and common mistakes
+
+The weekly depth is the target; how you split it is scheduling. The UC example waters
+daily in summer at full plant size, and the calculator divides by whatever session
+count you enter, so compare two or three long sessions against daily short ones on
+your own soil — clay in particular can pool and run off if a long session outruns how
+fast it absorbs. **Colorado State University Extension** adds that more water is
+required in peak summer heat than in cooler spring and fall, so run times should
+change with the season, and lists the common setup mistakes as **no filter or pressure
+reducer, overly long mainline, and too many emitters** — all three show up as run
+times that never quite wet the far end of the bed. Drip exceeds **90 percent
+efficiency** against 50 to 70 percent for sprinklers on Colorado State's figures, but
+only, as they put it, if the schedule is right. If you are filling the bed first, the
+[raised bed soil calculator](/tools/raised-bed-soil-calculator/) sizes the soil; this
+page then sizes the timer.
+
+## Sources
+
+- [Drip Irrigation for Home Gardens](https://extension.colostate.edu/resource/drip-irrigation-for-home-gardens/)
+  — Colorado State University Extension. Source of the emitter spacing by soil type,
+  the zone-flow example, the 200 GPH / 200 foot mainline limit, the bucket test and
+  75 percent rule, the common-mistakes list, and the efficiency figures.
+- UC Master Gardener Program of Sonoma County drip irrigation worksheet — source of
+  the 0.623 gallons per square foot figure, the 1 inch per week vegetable guidance,
+  and the 4 by 8 foot worked example. Cited by name in the text above.
+- University of Arkansas Cooperative Extension — source of the 1 to 2 inches per week
+  range for most fruit and vegetable crops, cited in the text above.
