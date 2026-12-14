@@ -198,6 +198,17 @@ export const tools: readonly Tool[] = [
     related: ['planting-date-calculator', 'square-foot-garden-planner', 'garden-yield-estimator'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); drip run time
+    // was the gap next to the garden watering calculator.
+    no: 'No. 18',
+    slug: 'drip-irrigation-calculator',
+    name: 'Drip irrigation calculator',
+    summary: 'Run time and zone flow from emitters and weekly depth',
+    category: 'timing-and-planning',
+    related: ['garden-watering-calculator', 'mulch-calculator', 'plant-spacing-calculator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);

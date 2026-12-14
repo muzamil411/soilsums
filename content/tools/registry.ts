@@ -16,6 +16,7 @@ import SoilVolume from './soil-volume-converter.mdx';
 import SquareFootGarden from './square-foot-garden-planner.mdx';
 import GardenSoil from './garden-soil-calculator.mdx';
 import FrostDate from './frost-date-calculator.mdx';
+import DripIrrigation from './drip-irrigation-calculator.mdx';
 
 /**
  * Slug to written content. Static imports, so the bundler resolves every file
@@ -39,4 +40,5 @@ export const toolContent: Record<string, ComponentType> = {
   'companion-planting-chart': CompanionPlantingChart,
   'garden-soil-calculator': GardenSoil,
   'frost-date-calculator': FrostDate,
+  'drip-irrigation-calculator': DripIrrigation,
 };

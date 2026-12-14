@@ -16,6 +16,7 @@ import { SoilVolumeConverter } from './SoilVolumeConverter';
 import { SquareFootGardenPlanner } from './SquareFootGardenPlanner';
 import { GardenSoilCalculator } from './GardenSoilCalculator';
 import { FrostDateCalculator } from './FrostDateCalculator';
+import { DripIrrigationCalculator } from './DripIrrigationCalculator';
 
 export type ToolProps = {
   toolSlug: string;
@@ -53,4 +54,5 @@ export const toolComponents: Record<string, ToolComponent> = {
   'companion-planting-chart': CompanionPlantingChart,
   'garden-soil-calculator': GardenSoilCalculator,
   'frost-date-calculator': FrostDateCalculator,
+  'drip-irrigation-calculator': DripIrrigationCalculator,
 };
