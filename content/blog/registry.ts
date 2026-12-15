@@ -80,6 +80,7 @@ import HowToCareForAfricanViolet from './how-to-care-for-african-violet.mdx';
 import HowToCareForFiddleLeafFig from './how-to-care-for-fiddle-leaf-fig.mdx';
 import HowToCareForParlorPalm from './how-to-care-for-parlor-palm.mdx';
 import HowToCareForKalanchoe from './how-to-care-for-kalanchoe.mdx';
+import HowToCareForBromeliad from './how-to-care-for-bromeliad.mdx';
 
 /**
  * Slug to article. Static imports, so the bundler resolves every file at build
@@ -174,4 +175,5 @@ export const articleContent: Record<string, ComponentType> = {
   'how-to-care-for-fiddle-leaf-fig': HowToCareForFiddleLeafFig,
   'how-to-care-for-parlor-palm': HowToCareForParlorPalm,
   'how-to-care-for-kalanchoe': HowToCareForKalanchoe,
+  'how-to-care-for-bromeliad': HowToCareForBromeliad,
 };
