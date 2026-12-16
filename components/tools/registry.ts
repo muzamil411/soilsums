@@ -17,6 +17,7 @@ import { SquareFootGardenPlanner } from './SquareFootGardenPlanner';
 import { GardenSoilCalculator } from './GardenSoilCalculator';
 import { FrostDateCalculator } from './FrostDateCalculator';
 import { DripIrrigationCalculator } from './DripIrrigationCalculator';
+import { SeedStartingCalculator } from './SeedStartingCalculator';
 
 export type ToolProps = {
   toolSlug: string;
@@ -55,4 +56,5 @@ export const toolComponents: Record<string, ToolComponent> = {
   'garden-soil-calculator': GardenSoilCalculator,
   'frost-date-calculator': FrostDateCalculator,
   'drip-irrigation-calculator': DripIrrigationCalculator,
+  'seed-starting-calculator': SeedStartingCalculator,
 };

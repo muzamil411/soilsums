@@ -209,6 +209,17 @@ export const tools: readonly Tool[] = [
     related: ['garden-watering-calculator', 'mulch-calculator', 'plant-spacing-calculator'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); seed quantities
+    // were the gap next to the planting date calculator's sowing dates.
+    no: 'No. 19',
+    slug: 'seed-starting-calculator',
+    name: 'Seed starting calculator',
+    summary: 'Seeds, cells, trays and packets for the plants you want',
+    category: 'timing-and-planning',
+    related: ['planting-date-calculator', 'frost-date-calculator', 'square-foot-garden-planner'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);
