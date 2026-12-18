@@ -220,6 +220,17 @@ export const tools: readonly Tool[] = [
     related: ['planting-date-calculator', 'frost-date-calculator', 'square-foot-garden-planner'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); tree-scale
+    // spacing and trees per acre were the gap next to plant spacing.
+    no: 'No. 20',
+    slug: 'tree-spacing-calculator',
+    name: 'Tree spacing calculator',
+    summary: 'Trees that fit, rows, and trees per acre at your spacing',
+    category: 'timing-and-planning',
+    related: ['plant-spacing-calculator', 'mulch-calculator', 'garden-watering-calculator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);

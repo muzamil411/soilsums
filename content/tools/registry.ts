@@ -18,6 +18,7 @@ import GardenSoil from './garden-soil-calculator.mdx';
 import FrostDate from './frost-date-calculator.mdx';
 import DripIrrigation from './drip-irrigation-calculator.mdx';
 import SeedStarting from './seed-starting-calculator.mdx';
+import TreeSpacing from './tree-spacing-calculator.mdx';
 
 /**
  * Slug to written content. Static imports, so the bundler resolves every file
@@ -43,4 +44,5 @@ export const toolContent: Record<string, ComponentType> = {
   'frost-date-calculator': FrostDate,
   'drip-irrigation-calculator': DripIrrigation,
   'seed-starting-calculator': SeedStarting,
+  'tree-spacing-calculator': TreeSpacing,
 };
