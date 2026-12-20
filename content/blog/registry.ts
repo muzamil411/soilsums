@@ -85,6 +85,7 @@ import HowToCareForDieffenbachia from './how-to-care-for-dieffenbachia.mdx';
 import HowToCareForBegonia from './how-to-care-for-begonia.mdx';
 import HowToCareForUmbrellaPlant from './how-to-care-for-umbrella-plant.mdx';
 import HowToCareForAirPlant from './how-to-care-for-air-plant.mdx';
+import HowToCareForPilea from './how-to-care-for-pilea.mdx';
 
 /**
  * Slug to article. Static imports, so the bundler resolves every file at build
@@ -184,4 +185,5 @@ export const articleContent: Record<string, ComponentType> = {
   'how-to-care-for-begonia': HowToCareForBegonia,
   'how-to-care-for-umbrella-plant': HowToCareForUmbrellaPlant,
   'how-to-care-for-air-plant': HowToCareForAirPlant,
+  'how-to-care-for-pilea': HowToCareForPilea,
 };
