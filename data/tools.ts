@@ -231,6 +231,17 @@ export const tools: readonly Tool[] = [
     related: ['plant-spacing-calculator', 'mulch-calculator', 'garden-watering-calculator'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); the sulfur
+    // article already ranked for the calculator query with no tool behind it.
+    no: 'No. 21',
+    slug: 'sulfur-calculator',
+    name: 'Sulfur calculator',
+    summary: 'Elemental sulfur to lower soil pH, by texture and target',
+    category: 'feeding-and-soil-health',
+    related: ['lime-calculator', 'fertilizer-calculator', 'compost-ratio-calculator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);
@@ -264,6 +275,11 @@ const NUMBER_WORDS = [
   'eighteen',
   'nineteen',
   'twenty',
+  'twenty-one',
+  'twenty-two',
+  'twenty-three',
+  'twenty-four',
+  'twenty-five',
 ] as const;
 
 export const toolCountWord: string =

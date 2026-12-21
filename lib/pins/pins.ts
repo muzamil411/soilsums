@@ -64,6 +64,7 @@ const BOARDS: Readonly<Record<string, Board>> = {
   'lime-calculator': 'Soil pH and Fertilizer',
   'fertilizer-calculator': 'Soil pH and Fertilizer',
   'how-much-sulfur-to-lower-soil-ph': 'Soil pH and Fertilizer',
+  'sulfur-calculator': 'Soil pH and Fertilizer',
   'what-the-three-numbers-on-fertilizer-mean': 'Soil pH and Fertilizer',
   'potting-soil-calculator': 'Container Vegetable Gardening',
   'how-much-potting-soil-a-container-needs': 'Container Vegetable Gardening',

@@ -259,7 +259,7 @@ for (const page of pages) {
  * `toolCountWord` or `ToolCountWord` from data/tools.ts rather than a word.
  */
 const NUMBER_WORD =
-  /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+(?:gardening\s+)?(calculators?|tools?)\b/gi;
+  /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty-(?:one|two|three|four|five)|twenty)\s+(?:gardening\s+)?(calculators?|tools?)\b/gi;
 
 for (const page of pages) {
   for (const match of page.visibleText.matchAll(NUMBER_WORD)) {

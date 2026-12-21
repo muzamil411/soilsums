@@ -19,6 +19,7 @@ import { FrostDateCalculator } from './FrostDateCalculator';
 import { DripIrrigationCalculator } from './DripIrrigationCalculator';
 import { SeedStartingCalculator } from './SeedStartingCalculator';
 import { TreeSpacingCalculator } from './TreeSpacingCalculator';
+import { SulfurCalculator } from './SulfurCalculator';
 
 export type ToolProps = {
   toolSlug: string;
@@ -59,4 +60,5 @@ export const toolComponents: Record<string, ToolComponent> = {
   'drip-irrigation-calculator': DripIrrigationCalculator,
   'seed-starting-calculator': SeedStartingCalculator,
   'tree-spacing-calculator': TreeSpacingCalculator,
+  'sulfur-calculator': SulfurCalculator,
 };
