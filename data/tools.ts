@@ -242,6 +242,17 @@ export const tools: readonly Tool[] = [
     related: ['lime-calculator', 'fertilizer-calculator', 'compost-ratio-calculator'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); the cost of the
+    // frame plus fill was the gap next to the raised bed soil calculator.
+    no: 'No. 22',
+    slug: 'raised-bed-cost-calculator',
+    name: 'Raised bed cost calculator',
+    summary: 'Boards, lumber, soil and hardware, total per bed',
+    category: 'soil-and-beds',
+    related: ['raised-bed-soil-calculator', 'bulk-soil-calculator', 'square-foot-garden-planner'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);

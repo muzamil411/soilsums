@@ -58,6 +58,7 @@ export const DESCRIPTION_MAX = 300;
  */
 const BOARDS: Readonly<Record<string, Board>> = {
   'raised-bed-soil-calculator': 'Raised Bed Gardening',
+  'raised-bed-cost-calculator': 'Raised Bed Gardening',
   'what-to-fill-raised-garden-beds-with': 'Raised Bed Gardening',
   'compost-ratio-calculator': 'Composting Tips',
   'why-is-my-compost-not-breaking-down': 'Composting Tips',
