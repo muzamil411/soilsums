@@ -1,5 +1,5 @@
 /** Date shown on the legal pages. Bump when the wording changes. */
-export const legalUpdated = '2026-09-17';
+export const legalUpdated = '2026-12-25';
 
 /**
  * Formats a YYYY-MM-DD date for reading. Returns an empty string for anything

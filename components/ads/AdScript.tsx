@@ -13,7 +13,9 @@ import { adsense } from '@/lib/seo/site';
  * strategy="beforeInteractive" so it can gate ad requests.
  */
 export function AdScript() {
-  if (!adsense.enabled) {
+  // Script stays live during AdSense review (Google verifies ownership from
+  // it); only the ad units in AdSlot wait for approval.
+  if (!adsense.scriptEnabled) {
     return null;
   }
 

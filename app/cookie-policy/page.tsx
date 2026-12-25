@@ -68,7 +68,9 @@ export default function CookiePolicyPage() {
 
         <h2>Cookies set by third parties</h2>
         <p>
-          When advertising or analytics is active, these are set by the companies named, not by us.
+          When Google AdSense advertising is active, these are set by the companies named, not by
+          us. SoilSums does not currently use Google Analytics or any other analytics service, so
+          no analytics cookies are set.
         </p>
         <table>
           <thead>
@@ -94,14 +96,6 @@ export default function CookiePolicyPage() {
                 page.
               </td>
               <td>Necessary for consent</td>
-            </tr>
-            <tr>
-              <td>Google Analytics 4</td>
-              <td>
-                Counting visits and page views in aggregate, and recording that a calculator
-                produced a result, to decide what to improve.
-              </td>
-              <td>Analytics</td>
             </tr>
           </tbody>
         </table>
@@ -131,17 +125,6 @@ export default function CookiePolicyPage() {
             <strong>If you were shown a consent message</strong> (visitors in the EEA, the UK and
             Switzerland), you can change or withdraw that choice at any time using the privacy
             options link the message provides.
-          </li>
-          <li>
-            <strong>Analytics.</strong> Install{' '}
-            <a
-              href="https://tools.google.com/dlpage/gaoptout"
-              rel="nofollow noopener noreferrer"
-              target="_blank"
-            >
-              Google&rsquo;s opt-out browser add-on
-            </a>
-            .
           </li>
           <li>
             <strong>Everything at once.</strong> Every major browser can block third-party cookies

@@ -10,7 +10,7 @@ import { site } from '@/lib/seo/site';
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy policy',
   description:
-    'What SoilSums collects, how advertising cookies and Google Analytics are used, how to opt out, and how to contact us about your data.',
+    'What SoilSums collects, how Google AdSense advertising cookies are used, how to opt out, and how to contact us about your data.',
   path: '/privacy-policy/',
 });
 
@@ -72,8 +72,8 @@ export default function PrivacyPolicyPage() {
 
         <h2>Advertising and cookies</h2>
         <p>
-          SoilSums is funded by advertising. When advertising is active on the site, the following
-          applies:
+          SoilSums is funded by advertising provided through <strong>Google AdSense</strong>. When
+          Google AdSense advertising is active on the site, the following applies:
         </p>
         <ul>
           <li>
@@ -132,36 +132,21 @@ export default function PrivacyPolicyPage() {
 
         <h2>If you are in the EEA, the UK or Switzerland</h2>
         <p>
-          Where required, a consent message is shown before personalised advertising cookies are
-          set, and you can choose to refuse them or withdraw consent later. Non-personalised ads may
-          still be served, which still requires a cookie for frequency capping and fraud prevention.
-          Your legal bases for our processing are your consent for advertising and analytics
-          cookies, and our legitimate interest in delivering and securing the site for the technical
-          request data described above.
+          Before personalised Google AdSense advertising is served to visitors in the EEA, the UK or
+          Switzerland, a consent message provided through Google&rsquo;s Privacy &amp; messaging
+          tools will be shown, and you can choose to refuse personalised advertising cookies or
+          withdraw consent later. Until that message is in place, personalised ads are not served to
+          visitors in those regions. Non-personalised ads may still be served, which still requires
+          a cookie for frequency capping and fraud prevention. Your legal bases for our processing
+          are your consent for advertising cookies, and our legitimate interest in delivering and
+          securing the site for the technical request data described above.
         </p>
 
         <h2>Analytics</h2>
         <p>
-          If Google Analytics 4 is enabled on this site, it records aggregate usage — which pages
-          are visited, roughly where visitors are in the world, and whether a calculator produced a
-          result — using cookies or similar identifiers. It is used to decide what to build next,
-          not to identify individuals. Google Analytics data is subject to{' '}
-          <a
-            href="https://policies.google.com/privacy"
-            rel="nofollow noopener noreferrer"
-            target="_blank"
-          >
-            Google&rsquo;s privacy policy
-          </a>
-          , and you can prevent it entirely with{' '}
-          <a
-            href="https://tools.google.com/dlpage/gaoptout"
-            rel="nofollow noopener noreferrer"
-            target="_blank"
-          >
-            Google&rsquo;s opt-out browser add-on
-          </a>
-          .
+          SoilSums does not currently use Google Analytics or any other visitor-analytics service.
+          If that changes, this policy and the cookie policy will be updated before the service is
+          switched on.
         </p>
         <p>
           The <Link href="/cookie-policy/">cookie policy</Link> lists what is set, by whom, and what
@@ -185,8 +170,8 @@ export default function PrivacyPolicyPage() {
           above, which you control through the opt-out links in this policy and through your browser
           settings. To make a request, write to <a href={`mailto:${site.email}`}>{site.email}</a>.
           California residents may also request information about the categories of personal
-          information disclosed for a business purpose; the answer is the advertising and analytics
-          identifiers described above.
+          information disclosed for a business purpose; the answer is the advertising identifiers
+          described above.
         </p>
 
         <h2>Children</h2>

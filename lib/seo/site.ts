@@ -18,19 +18,24 @@ export function absoluteUrl(path: string): string {
 }
 
 export const adsense = {
+  pubId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID ?? '',
   /**
-   * Publisher ID for the approved AdSense account. This is public by design —
-   * it appears in the page source and in ads.txt. Set from the AdSense
-   * dashboard (Sites → site → AdSense code snippet).
+   * The AdSense verification/library script loads whenever a publisher ID is
+   * set, including during AdSense review — Google needs to see it on the page.
    */
-  pubId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID ?? 'ca-pub-3694287923231628',
+  get scriptEnabled(): boolean {
+    return this.pubId.startsWith('ca-pub-');
+  },
   /**
-   * Ads render only when explicitly enabled AND a publisher ID exists.
+   * Ad units render only when explicitly enabled AND a publisher ID exists.
    * While this is false, AdSlot renders nothing and reserves no height, so
-   * pages have no empty gaps during AdSense review.
+   * pages have no empty "Advertisement" boxes during AdSense review. Set
+   * NEXT_PUBLIC_ADSENSE_SLOTS_ENABLED=true only after site approval.
    */
   get enabled(): boolean {
-    return (process.env.NEXT_PUBLIC_ADSENSE_ENABLED ?? 'true') === 'true' && this.pubId.startsWith('ca-pub-');
+    return (
+      process.env.NEXT_PUBLIC_ADSENSE_SLOTS_ENABLED === 'true' && this.pubId.startsWith('ca-pub-')
+    );
   },
 } as const;
 
