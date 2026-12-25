@@ -18,7 +18,9 @@ export function absoluteUrl(path: string): string {
 }
 
 export const adsense = {
-  pubId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID ?? '',
+  // Publisher ID is public (it is in /ads.txt); the fallback keeps the
+  // verification script live even if the build environment loses the var.
+  pubId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || 'ca-pub-3694287923231628',
   /**
    * The AdSense verification/library script loads whenever a publisher ID is
    * set, including during AdSense review — Google needs to see it on the page.

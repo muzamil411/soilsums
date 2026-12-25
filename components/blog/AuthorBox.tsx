@@ -17,10 +17,11 @@ export function AuthorBox({ published, updated }: { published?: string; updated?
       <div className="p-4">
         <p className="font-display text-lg">{site.author}</p>
         <p className="text-ink/90 mt-1 text-sm">
-          {site.author} writes and maintains SoilSums, a set of gardening calculators built on plain
-          arithmetic with the formula shown on every page. Agronomic figures here carry a source and
-          a record of whether they have been checked, and corrections are the most welcome mail the
-          site gets.
+          {site.author} writes and maintains SoilSums. He holds a BS in Computer Science from Bahria
+          University&rsquo;s Karachi Campus (2025), comes from an agricultural-trade background in
+          Sindh, Pakistan, and gardens himself. The calculators are built on plain arithmetic with
+          the formula shown on every page; agronomic figures carry a source and a record of whether
+          they have been checked, and corrections are the most welcome mail the site gets.
         </p>
         <p className="mt-3 text-sm">
           <Link href="/about/" className="font-semibold">

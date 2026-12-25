@@ -26,6 +26,17 @@ export default function AboutPage() {
           fit in a bed four feet by eight. It is run by {site.author}.
         </p>
 
+        <h2>Who runs SoilSums</h2>
+        <p>
+          SoilSums is written and maintained by {site.author}, who holds a BS in Computer Science
+          from Bahria University&rsquo;s Karachi Campus (2025) and builds the calculators himself.
+          He comes from an agricultural-trade background in Sindh, Pakistan — cotton country — and
+          gardens himself, which is where the questions this site answers tend to come from. He is
+          not a horticulturist, and the site does not pretend otherwise: the agronomic figures here
+          come from university extension services and are cited where they are used, and the
+          arithmetic is shown so anyone can check it.
+        </p>
+
         <h2>Why it exists</h2>
         <p>
           Most of these sums are simple arithmetic, but they are easy to get wrong in the one place
