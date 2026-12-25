@@ -21,6 +21,7 @@ import { SeedStartingCalculator } from './SeedStartingCalculator';
 import { TreeSpacingCalculator } from './TreeSpacingCalculator';
 import { SulfurCalculator } from './SulfurCalculator';
 import { RaisedBedCostCalculator } from './RaisedBedCostCalculator';
+import { CoverCropSeedCalculator } from './CoverCropSeedCalculator';
 
 export type ToolProps = {
   toolSlug: string;
@@ -63,4 +64,5 @@ export const toolComponents: Record<string, ToolComponent> = {
   'tree-spacing-calculator': TreeSpacingCalculator,
   'sulfur-calculator': SulfurCalculator,
   'raised-bed-cost-calculator': RaisedBedCostCalculator,
+  'cover-crop-seed-calculator': CoverCropSeedCalculator,
 };

@@ -253,6 +253,17 @@ export const tools: readonly Tool[] = [
     related: ['raised-bed-soil-calculator', 'bulk-soil-calculator', 'square-foot-garden-planner'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); cover crop
+    // seeding rates are published per acre, gardeners buy by the ounce.
+    no: 'No. 23',
+    slug: 'cover-crop-seed-calculator',
+    name: 'Cover crop seed calculator',
+    summary: 'Ounces or pounds of cover crop seed for your bed or plot',
+    category: 'feeding-and-soil-health',
+    related: ['compost-ratio-calculator', 'fertilizer-calculator', 'grass-seed-calculator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);

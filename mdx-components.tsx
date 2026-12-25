@@ -12,6 +12,7 @@ import { BedPlanTable } from '@/components/tools/tables/BedPlanTable';
 import { CompostMaterialTable } from '@/components/tools/tables/CompostMaterialTable';
 import { CropSpacingTable, SpacingGridTable } from '@/components/tools/tables/CropSpacingTable';
 import { CropWaterTable } from '@/components/tools/tables/CropWaterTable';
+import { CoverCropRateTable } from '@/components/tools/tables/CoverCropRateTable';
 import { CropYieldTable } from '@/components/tools/tables/CropYieldTable';
 import { GrassSeedRateTable } from '@/components/tools/tables/GrassSeedRateTable';
 import { LimeComparisonTable } from '@/components/tools/tables/LimeComparisonTable';
@@ -86,6 +87,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     CompostMaterialTable,
     CropSpacingTable,
     CropWaterTable,
+    CoverCropRateTable,
     DirectSowOnlyTable,
     CropYieldTable,
     GrassSeedRateTable,
