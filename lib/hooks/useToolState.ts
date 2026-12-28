@@ -6,6 +6,7 @@ import {
   LITERS_PER_CUBIC_FOOT,
   MM_PER_INCH,
   US_DRY_QUARTS_PER_CUBIC_FOOT,
+  US_GALLONS_PER_CUBIC_FOOT,
   centimetersToInches,
   cubicFeetToLiters,
   cubicMetersToCubicYards,
@@ -47,6 +48,7 @@ export type FieldKind =
   | 'area' // sq ft <-> m2
   | 'volume' // cu ft <-> liters
   | 'dry-volume' // US dry quarts <-> liters, how potting mix is sold
+  | 'liquid-volume' // US gallons <-> liters, how water is stored
   | 'mass' // pounds <-> kilograms
   | 'rainfall' // inches <-> millimeters
   | 'rate' // lb per 1,000 sq ft <-> kg per 100 m2
@@ -69,6 +71,10 @@ function convert(value: number, kind: FieldKind, to: UnitSystem): number {
     case 'dry-volume': {
       const litersPerDryQuart = LITERS_PER_CUBIC_FOOT / US_DRY_QUARTS_PER_CUBIC_FOOT;
       return toMetric ? value * litersPerDryQuart : value / litersPerDryQuart;
+    }
+    case 'liquid-volume': {
+      const litersPerGallon = LITERS_PER_CUBIC_FOOT / US_GALLONS_PER_CUBIC_FOOT;
+      return toMetric ? value * litersPerGallon : value / litersPerGallon;
     }
     case 'mass':
       return toMetric ? poundsToKilograms(value) : kilogramsToPounds(value);
@@ -107,10 +113,7 @@ export type ToolStateOptions = {
    * legacy URL semantics. Receives the raw parsed values and the link's unit
    * system (null if the link carried none).
    */
-  readonly migrateSearchValues?: (
-    values: ToolValues,
-    units: UnitSystem | null,
-  ) => ToolValues;
+  readonly migrateSearchValues?: (values: ToolValues, units: UnitSystem | null) => ToolValues;
   /**
    * Param keys always written to generated URLs, even when matching defaults.
    * For URL version markers: ensures the address bar, copy links, unit
@@ -171,11 +174,7 @@ function displayPrecise(value: number): string {
  * Converts a single field value string across unit systems, preserving
  * precision for state storage. Exported for regression testing.
  */
-export function convertFieldForUnits(
-  value: string,
-  kind: FieldKind,
-  to: UnitSystem,
-): string {
+export function convertFieldForUnits(value: string, kind: FieldKind, to: UnitSystem): string {
   const trimmed = value.trim();
   if (kind === 'none' || trimmed === '') return value;
   const numeric = Number(trimmed);
@@ -197,7 +196,14 @@ export function convertFieldForUnits(
  * that has just loaded keeps the clean URL it was opened with.
  */
 export function useToolState(options: ToolStateOptions): ToolState {
-  const { imperialDefaults, metricDefaults, params, kinds, migrateSearchValues, alwaysIncludeParams } = options;
+  const {
+    imperialDefaults,
+    metricDefaults,
+    params,
+    kinds,
+    migrateSearchValues,
+    alwaysIncludeParams,
+  } = options;
   const [units, setUnitsPreference] = useUnits();
   const search = useCapturedBrowserValue(readInitialSearch);
 
@@ -231,7 +237,9 @@ export function useToolState(options: ToolStateOptions): ToolState {
   /** Values the shared link carried, and the unit system it was shared in. */
   const fromSearch = useMemo(() => {
     const parsed = parseQuery(search, params);
-    const values = migrateSearchValues ? migrateSearchValues(parsed.values, parsed.units) : parsed.values;
+    const values = migrateSearchValues
+      ? migrateSearchValues(parsed.values, parsed.units)
+      : parsed.values;
     return { values, units: parsed.units };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);

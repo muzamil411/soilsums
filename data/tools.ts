@@ -264,6 +264,17 @@ export const tools: readonly Tool[] = [
     related: ['compost-ratio-calculator', 'fertilizer-calculator', 'grass-seed-calculator'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); roof runoff
+    // sizing was the gap next to the garden watering calculator.
+    no: 'No. 24',
+    slug: 'rain-barrel-calculator',
+    name: 'Rain barrel calculator',
+    summary: 'Gallons off your roof, barrels to hold a storm, overflow',
+    category: 'timing-and-planning',
+    related: ['garden-watering-calculator', 'drip-irrigation-calculator', 'mulch-calculator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);

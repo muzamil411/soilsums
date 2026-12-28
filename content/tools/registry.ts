@@ -22,6 +22,7 @@ import TreeSpacing from './tree-spacing-calculator.mdx';
 import Sulfur from './sulfur-calculator.mdx';
 import RaisedBedCost from './raised-bed-cost-calculator.mdx';
 import CoverCropSeed from './cover-crop-seed-calculator.mdx';
+import RainBarrel from './rain-barrel-calculator.mdx';
 
 /**
  * Slug to written content. Static imports, so the bundler resolves every file
@@ -51,4 +52,5 @@ export const toolContent: Record<string, ComponentType> = {
   'sulfur-calculator': Sulfur,
   'raised-bed-cost-calculator': RaisedBedCost,
   'cover-crop-seed-calculator': CoverCropSeed,
+  'rain-barrel-calculator': RainBarrel,
 };

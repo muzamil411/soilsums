@@ -2,11 +2,7 @@ import type { MDXComponents } from 'mdx/types';
 import Link from 'next/link';
 import { Callout } from '@/components/ui/Callout';
 import { Figure } from '@/components/ui/Figure';
-import {
-  LimeMonths,
-  LimeMonthsCapitalised,
-  LimeTimingNote,
-} from '@/components/content/LimeTiming';
+import { LimeMonths, LimeMonthsCapitalised, LimeTimingNote } from '@/components/content/LimeTiming';
 import { BagVolumeTable } from '@/components/tools/tables/BagVolumeTable';
 import { BedPlanTable } from '@/components/tools/tables/BedPlanTable';
 import { CompostMaterialTable } from '@/components/tools/tables/CompostMaterialTable';
@@ -19,6 +15,7 @@ import { LimeComparisonTable } from '@/components/tools/tables/LimeComparisonTab
 import { LimeRateTable } from '@/components/tools/tables/LimeRateTable';
 import { NitrogenSourceTable } from '@/components/tools/tables/NitrogenSourceTable';
 import { PlantingOffsetTable } from '@/components/tools/tables/PlantingOffsetTable';
+import { RainBarrelTable } from '@/components/tools/tables/RainBarrelTable';
 import {
   DirectSowOnlyTable,
   IndoorSowingTable,
@@ -96,6 +93,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     LimeRateTable,
     NitrogenSourceTable,
     PlantingOffsetTable,
+    RainBarrelTable,
     AnnualNitrogenTable,
     FeedCalendarTable,
     LawnWaterTable,
