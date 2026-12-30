@@ -92,6 +92,7 @@ import HowToCareForAnAsparagusFern from './how-to-care-for-an-asparagus-fern.mdx
 import HowToCareForAPolkaDotPlant from './how-to-care-for-a-polka-dot-plant.mdx';
 import HowToCareForAMaidenhairFern from './how-to-care-for-a-maidenhair-fern.mdx';
 import HowToWinterSowSeeds from './how-to-winter-sow-seeds.mdx';
+import HowToUseWoodAshInTheGarden from './how-to-use-wood-ash-in-the-garden.mdx';
 
 /**
  * Slug to article. Static imports, so the bundler resolves every file at build
@@ -198,4 +199,5 @@ export const articleContent: Record<string, ComponentType> = {
   'how-to-care-for-a-polka-dot-plant': HowToCareForAPolkaDotPlant,
   'how-to-care-for-a-maidenhair-fern': HowToCareForAMaidenhairFern,
   'how-to-winter-sow-seeds': HowToWinterSowSeeds,
+  'how-to-use-wood-ash-in-the-garden': HowToUseWoodAshInTheGarden,
 };
