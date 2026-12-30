@@ -275,6 +275,17 @@ export const tools: readonly Tool[] = [
     related: ['garden-watering-calculator', 'drip-irrigation-calculator', 'mulch-calculator'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); indoor light
+    // was the gap next to the seed starting calculator.
+    no: 'No. 25',
+    slug: 'grow-light-dli-calculator',
+    name: 'Grow light DLI calculator',
+    summary: 'PPFD and hours into daily light integral, by crop target',
+    category: 'timing-and-planning',
+    related: ['seed-starting-calculator', 'planting-date-calculator', 'potting-soil-calculator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);

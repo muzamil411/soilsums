@@ -16,6 +16,7 @@ import { LimeRateTable } from '@/components/tools/tables/LimeRateTable';
 import { NitrogenSourceTable } from '@/components/tools/tables/NitrogenSourceTable';
 import { PlantingOffsetTable } from '@/components/tools/tables/PlantingOffsetTable';
 import { RainBarrelTable } from '@/components/tools/tables/RainBarrelTable';
+import { CropDliTable } from '@/components/tools/tables/CropDliTable';
 import {
   DirectSowOnlyTable,
   IndoorSowingTable,
@@ -94,6 +95,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     NitrogenSourceTable,
     PlantingOffsetTable,
     RainBarrelTable,
+    CropDliTable,
     AnnualNitrogenTable,
     FeedCalendarTable,
     LawnWaterTable,
