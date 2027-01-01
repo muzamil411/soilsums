@@ -24,6 +24,7 @@ import { RaisedBedCostCalculator } from './RaisedBedCostCalculator';
 import { CoverCropSeedCalculator } from './CoverCropSeedCalculator';
 import { RainBarrelCalculator } from './RainBarrelCalculator';
 import { GrowLightDliCalculator } from './GrowLightDliCalculator';
+import { SeedPotatoCalculator } from './SeedPotatoCalculator';
 
 export type ToolProps = {
   toolSlug: string;
@@ -69,4 +70,5 @@ export const toolComponents: Record<string, ToolComponent> = {
   'cover-crop-seed-calculator': CoverCropSeedCalculator,
   'rain-barrel-calculator': RainBarrelCalculator,
   'grow-light-dli-calculator': GrowLightDliCalculator,
+  'seed-potato-calculator': SeedPotatoCalculator,
 };

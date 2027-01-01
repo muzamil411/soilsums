@@ -24,6 +24,7 @@ import RaisedBedCost from './raised-bed-cost-calculator.mdx';
 import CoverCropSeed from './cover-crop-seed-calculator.mdx';
 import RainBarrel from './rain-barrel-calculator.mdx';
 import GrowLightDli from './grow-light-dli-calculator.mdx';
+import SeedPotato from './seed-potato-calculator.mdx';
 
 /**
  * Slug to written content. Static imports, so the bundler resolves every file
@@ -55,4 +56,5 @@ export const toolContent: Record<string, ComponentType> = {
   'cover-crop-seed-calculator': CoverCropSeed,
   'rain-barrel-calculator': RainBarrel,
   'grow-light-dli-calculator': GrowLightDli,
+  'seed-potato-calculator': SeedPotato,
 };

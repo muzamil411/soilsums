@@ -286,6 +286,18 @@ export const tools: readonly Tool[] = [
     related: ['seed-starting-calculator', 'planting-date-calculator', 'potting-soil-calculator'],
     published: true,
   },
+  {
+    // Muzamil's 3-calculators-a-week instruction (Dec 2026); seed potatoes
+    // are sold by weight but planted by the piece, which was the gap next
+    // to the plant spacing calculator.
+    no: 'No. 26',
+    slug: 'seed-potato-calculator',
+    name: 'Seed potato calculator',
+    summary: 'Seed pieces, pounds of seed and bags for your rows',
+    category: 'timing-and-planning',
+    related: ['plant-spacing-calculator', 'garden-yield-estimator', 'planting-date-calculator'],
+    published: true,
+  },
 ];
 
 export const publishedTools = tools.filter((tool) => tool.published);
