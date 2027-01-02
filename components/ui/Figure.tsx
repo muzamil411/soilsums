@@ -1,3 +1,4 @@
+import Image from 'next/image';
 /**
  * A diagram in an article or tool page.
  *
@@ -24,10 +25,8 @@ export function Figure({
 }) {
   return (
     <figure className="my-6">
-      {/* A plain img, not next/image: the export is static and these are
-          already sized and compressed WebP, so the optimiser has nothing to
-          add and would only add an unoptimised-image build warning. */}
-      <img
+      <Image
+        unoptimized
         src={src}
         alt={alt}
         width={width}
@@ -36,9 +35,7 @@ export function Figure({
         decoding={priority ? 'sync' : 'async'}
         className="border-rule h-auto w-full border"
       />
-      {caption ? (
-        <figcaption className="text-ink/70 mt-2 text-sm">{caption}</figcaption>
-      ) : null}
+      {caption ? <figcaption className="text-ink/70 mt-2 text-sm">{caption}</figcaption> : null}
     </figure>
   );
 }

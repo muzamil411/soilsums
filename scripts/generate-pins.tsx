@@ -243,7 +243,8 @@ async function main(): Promise<void> {
   mkdirSync(PIN_DIR, { recursive: true });
   const wanted = new Set(pins.map((pin) => pin.file));
   for (const file of readdirSync(PIN_DIR)) {
-    if (file.endsWith('.png') && !wanted.has(file)) {
+    // Only remove files managed by this generator. Custom pin artwork lives here too.
+    if (/^(article|tool|crop)-.+-[ab]\.png$/.test(file) && !wanted.has(file)) {
       rmSync(join(PIN_DIR, file));
       console.log(`  removed stale ${file}`);
     }

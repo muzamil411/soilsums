@@ -5,19 +5,19 @@
    scripts/contrast-check.ts parses the --color-* declarations in this block,
    so keep them as one `--color-name: #rrggbb;` per line.
 
-   Measured contrast against --color-paper (#F1F2EC):
-     ink    14.29:1   AAA body text
-     kale    9.34:1   AAA headings, buttons, control borders
-     radish  5.40:1   AA  accent text, focus rules
-     ochre   5.21:1   AA  cautions
-     rule    1.45:1   DECORATIVE ONLY — graph paper and table hairlines.
+   Measured contrast against --color-paper (#F6F6EE):
+     ink    14.81:1   AAA body text
+     kale    9.68:1   AAA headings, buttons, control borders
+     radish  5.60:1   AA  accent text, focus rules
+     ochre   5.41:1   AA  cautions
+     rule    1.51:1   DECORATIVE ONLY — graph paper and table hairlines.
                       Never use --color-rule for a border that identifies a
                       control (WCAG 1.4.11 needs 3:1). Inputs, selects and
                       buttons use --color-kale, focused ones --color-radish.
 --------------------------------------------------------------------------- */
 @theme {
   --color-ink: #1c231b;
-  --color-paper: #f1f2ec;
+  --color-paper: #f6f6ee;
   --color-kale: #14482f;
   --color-radish: #b8294a;
   --color-ochre: #8a5b00;
@@ -74,7 +74,7 @@
 }
 
 @layer components {
-  /* The surface a calculator sits on. Plain paper, a hairline keyline and room
+  /* The surface a calculator sits on. A light paper surface and room
      to breathe — no texture, no shadow. It hugs its content: nothing here sets
      a height, so the panel is exactly as tall as the fields inside it. */
   .panel {
@@ -198,5 +198,207 @@
   header nav,
   footer {
     display: none !important;
+  }
+}
+
+@layer components {
+  .wide {
+    width: min(100% - 2.25rem, 69rem);
+    margin-inline: auto;
+  }
+  .masthead a,
+  .masthead a:hover {
+    color: #fffdf4;
+  }
+  .masthead :focus-visible,
+  footer :focus-visible {
+    outline-color: #f9cd7b;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .garden-hero {
+    background: #faf8ee;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .hero-grid {
+    display: grid;
+    align-items: center;
+    padding-block: clamp(1.75rem, 4vw, 4rem);
+    gap: 1rem;
+  }
+  .eyebrow {
+    color: var(--color-ochre);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.135em;
+    text-transform: uppercase;
+  }
+  .hero-grid h1 {
+    color: var(--color-kale);
+    font-size: clamp(2.25rem, 4.6vw, 3.85rem);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    margin-top: 0.7rem;
+    max-width: 16ch;
+  }
+  .hero-grid picture {
+    width: min(100%, 21rem);
+    justify-self: center;
+  }
+  .finder {
+    margin-block: 1.4rem 1rem;
+    max-width: 32rem;
+  }
+  .search-list:not(:empty) {
+    background: white;
+    position: absolute;
+    z-index: 15;
+    top: calc(100% + 0.4rem);
+    width: 100%;
+    max-height: min(42vh, 22rem);
+    overflow: auto;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 32px #16352020;
+  }
+  .search-list a:focus-visible {
+    outline-offset: -3px;
+  }
+  .jump {
+    font-size: 0.91rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-weight: 600;
+  }
+  .jump a {
+    text-decoration: none;
+  }
+  .jump a:hover {
+    text-decoration: underline;
+  }
+  .catalog {
+    padding-top: 2.6rem;
+    scroll-margin-top: -0.6rem;
+  }
+  .catalog h2 {
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    letter-spacing: -0.02em;
+    color: var(--color-kale);
+  }
+  .packet {
+    background: #fffefa;
+    border: 1px solid #cbd4c6;
+    border-radius: 1rem;
+    transition:
+      border-color 0.16s,
+      box-shadow 0.16s;
+  }
+  .packet:hover,
+  .packet:focus-within {
+    border-color: var(--color-kale);
+    box-shadow: 0 4px 12px #1735230d;
+  }
+  .panel {
+    background: #fffefa;
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 #14482f0d;
+    overflow-wrap: anywhere;
+  }
+  .panel [aria-live='polite'] {
+    background: #eaf2e1;
+    border-radius: 0.7rem;
+    padding: 1rem;
+  }
+  .panel input[type='text'],
+  .panel select {
+    background: white;
+    border-width: 1px;
+    border-radius: 0.45rem;
+    padding-inline: 0.55rem;
+    min-height: 44px;
+  }
+  .panel input[type='text']:focus,
+  .panel select:focus {
+    outline: 2px solid var(--color-kale);
+    outline-offset: 1px;
+  }
+  .panel button,
+  .panel select,
+  summary {
+    cursor: pointer;
+  }
+  .panel button:disabled {
+    cursor: default;
+  }
+  .panel button {
+    min-height: 40px;
+  }
+  .prose-notebook {
+    max-width: 42rem;
+    overflow-wrap: anywhere;
+    line-height: 1.72;
+  }
+  .prose-notebook h2,
+  .prose-notebook h3,
+  main h1 {
+    color: var(--color-kale);
+    letter-spacing: -0.015em;
+  }
+  .prose-notebook h2 {
+    scroll-margin-top: 1.5rem;
+  }
+  .prose-notebook table {
+    overflow-wrap: normal;
+  }
+  .prose-notebook th,
+  .prose-notebook td {
+    min-width: 5.5rem;
+  }
+  @media (min-width: 760px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1.08fr;
+      gap: 2rem;
+    }
+    .hero-grid picture {
+      width: 100%;
+    }
+    .wide {
+      width: min(100% - 4rem, 69rem);
+    }
+  }
+  @media (max-width: 759px) {
+    .hero-grid {
+      gap: 1.3rem;
+      padding-bottom: 1rem;
+    }
+    .hero-grid picture {
+      max-width: 17rem;
+    }
+    .hero-grid h1 {
+      max-width: 18ch;
+    }
+    .jump {
+      gap: 0.65rem 1rem;
+      font-size: 0.84rem;
+    }
+    .jump .eyebrow {
+      width: 100%;
+    }
+    .catalog {
+      padding-top: 1.8rem;
+    }
+    .packet {
+      padding: 0.95rem 1rem;
+    }
+    .panel {
+      padding: 1rem;
+    }
+    .panel .grid > * {
+      min-width: 0;
+    }
   }
 }

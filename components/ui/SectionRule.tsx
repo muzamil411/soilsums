@@ -10,7 +10,7 @@ export function SectionRule({ children, id }: { children: ReactNode; id?: string
       id={id}
       className="mt-12 mb-5 flex items-center gap-3 font-sans text-sm font-semibold tracking-normal"
     >
-      <span className="whitespace-nowrap">{children}</span>
+      <span className="min-w-0">{children}</span>
       <span aria-hidden="true" className="bg-rule h-px flex-1" />
     </h2>
   );

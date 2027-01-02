@@ -74,7 +74,17 @@ export function parseQuery(
     if (raw !== null) values[field] = raw;
   }
 
+  // Old converter links used u for both the input and the display system.
   const shared = query.get('u');
+  if (
+    params.from === 'from' &&
+    !values.from &&
+    shared &&
+    shared !== 'metric' &&
+    shared !== 'imperial'
+  ) {
+    values.from = shared;
+  }
   return {
     values,
     units: shared === 'metric' || shared === 'imperial' ? shared : null,

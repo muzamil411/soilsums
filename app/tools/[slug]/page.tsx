@@ -103,9 +103,17 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
         <Calculator toolSlug={slug} linkedCrops={linkedCrops} />
 
+        <nav
+          aria-label="Calculator help"
+          className="mt-5 flex flex-wrap gap-4 text-sm font-semibold"
+        >
+          <a href="#method">How it works ↓</a>
+          {faqs.length > 0 && <a href="#faq">Questions ↓</a>}
+          <Link href="/data-sources/">Data sources</Link>
+        </nav>
         <AdSlot placement="below-result" />
 
-        <article className="prose-notebook mt-10">
+        <article id="method" className="prose-notebook mt-10">
           <Content />
         </article>
 
@@ -156,7 +164,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             individual vegetables
           </li>
           <li>
-            <Link href="/blog/">The notebook</Link>, for the questions a calculator cannot answer
+            <Link href="/blog/">Gardening guides</Link>, for the questions a calculator cannot
+            answer
           </li>
           <li>
             <Link href="/about/">How these calculators are built and checked</Link>

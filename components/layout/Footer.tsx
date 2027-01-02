@@ -1,17 +1,15 @@
 import Link from 'next/link';
-import { Container } from './Container';
 import { footerLinks } from './nav-links';
 import { site } from '@/lib/seo/site';
 
 export function Footer() {
   return (
     <footer className="bg-kale text-paper mt-16">
-      <Container className="py-8">
+      <div className="wide py-10">
         <p className="font-display text-lg">{site.name}</p>
         <p className="text-paper/80 mt-1 max-w-md text-sm">
-          Gardening calculators and plain-English growing guides, written and checked by{' '}
-          {site.author}. Every result is an estimate — your own soil test and local extension
-          service always win.
+          Gardening calculators and growing guides from {site.author}. For local recommendations,
+          start with your soil test and extension service.
         </p>
         <nav aria-label="Footer" className="mt-6">
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -32,7 +30,7 @@ export function Footer() {
         <p className="text-paper/70 mt-2 text-xs">
           © {site.founded}–{new Date().getFullYear()} {site.name}. All rights reserved.
         </p>
-      </Container>
+      </div>
     </footer>
   );
 }

@@ -22,8 +22,12 @@ export function FaqList({
         {heading}
       </h2>
       <dl className="mt-4">
-        {faqs.map((faq) => (
-          <div key={faq.question} className="border-rule border-t py-4">
+        {faqs.map((faq, index) => (
+          <div
+            id={'question-' + (index + 1)}
+            key={faq.question}
+            className="border-rule border-t py-4"
+          >
             <dt className="font-display text-lg">{faq.question}</dt>
             <dd className="mt-1 max-w-prose">{faq.answer}</dd>
           </div>

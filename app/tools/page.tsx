@@ -1,5 +1,6 @@
+import { GardenSearch } from '@/components/layout/GardenSearch';
 import type { Metadata } from 'next';
-import { Container } from '@/components/layout/Container';
+
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { SectionRule } from '@/components/ui/SectionRule';
 import { SeedPacket } from '@/components/ui/SeedPacket';
@@ -29,7 +30,7 @@ const categoryOrder: ToolCategory[] = [
 
 export default function ToolsIndexPage() {
   return (
-    <Container className="py-8">
+    <div className="wide py-8">
       <Breadcrumbs trail={[{ name: 'Tools', href: '/tools/' }]} />
       <h1 className="text-3xl sm:text-4xl">All calculators</h1>
       <p className="mt-4 max-w-xl text-lg">
@@ -38,25 +39,28 @@ export default function ToolsIndexPage() {
         result to whoever is holding the wheelbarrow.
       </p>
 
+      <GardenSearch scope="tools" />
       {categoryOrder.map((category) => (
         <section key={category}>
           <SectionRule id={category}>{toolCategories[category].name}</SectionRule>
           <p className="text-ink/80 -mt-3 mb-4 text-sm">{toolCategories[category].blurb}</p>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {toolsByCategory(category).map((tool) => (
-              <li key={tool.slug}>
-                <SeedPacket
-                  no={tool.no}
-                  title={tool.name}
-                  href={tool.published ? `/tools/${tool.slug}/` : undefined}
-                >
-                  {tool.summary}
-                </SeedPacket>
-              </li>
-            ))}
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {toolsByCategory(category)
+              .filter((t) => t.published)
+              .map((tool) => (
+                <li key={tool.slug}>
+                  <SeedPacket
+                    no={tool.no}
+                    title={tool.name}
+                    href={tool.published ? `/tools/${tool.slug}/` : undefined}
+                  >
+                    {tool.summary}
+                  </SeedPacket>
+                </li>
+              ))}
           </ul>
         </section>
       ))}
-    </Container>
+    </div>
   );
 }

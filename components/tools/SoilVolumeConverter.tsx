@@ -16,7 +16,7 @@ import {
   type VolumeUnit,
 } from '@/lib/calculators/soil-volume';
 
-const PARAMS = { amount: 'a', from: 'u' } as const;
+const PARAMS = { amount: 'a', from: 'from' } as const;
 
 /**
  * The amount is a plain quantity whose meaning comes from the unit beside it,
@@ -32,6 +32,10 @@ const UNIT_OPTIONS = VOLUME_UNITS.map((unit) => ({
   label: UNIT_LABELS[unit].long,
 }));
 
+function unitName(unit: VolumeUnit) {
+  const label = UNIT_LABELS[unit].long;
+  return label.startsWith('US ') ? label : label.toLowerCase();
+}
 export function SoilVolumeConverter({ toolSlug }: { toolSlug: string }) {
   const { values, units, setValue, setUnits, reset, shareUrl } = useToolState({
     imperialDefaults: DEFAULTS,
@@ -59,7 +63,7 @@ export function SoilVolumeConverter({ toolSlug }: { toolSlug: string }) {
   const headlineUnit: VolumeUnit =
     from === 'cubicFeet' || from === 'cubicYards'
       ? 'dryQuarts'
-      : imperial
+      : imperial || from === 'liters'
         ? 'cubicFeet'
         : 'liters';
 
@@ -77,22 +81,21 @@ export function SoilVolumeConverter({ toolSlug }: { toolSlug: string }) {
       shareUrl={shareUrl}
       onReset={reset}
       headline={output ? String(output.converted[headlineUnit]) : null}
-      headlineUnit={UNIT_LABELS[headlineUnit].long.toLowerCase()}
+      headlineUnit={unitName(headlineUnit)}
       sentence={
         output ? (
           <p>
             <strong>
-              {output.amount} {UNIT_LABELS[from].long.toLowerCase()}
+              {output.amount} {unitName(from)}
             </strong>{' '}
             is{' '}
             <strong>
-              {output.converted[headlineUnit]} {UNIT_LABELS[headlineUnit].long.toLowerCase()}
+              {output.converted[headlineUnit]} {unitName(headlineUnit)}
             </strong>
             {from === 'dryQuarts' ? (
               <>
                 {' '}
-                — bagged potting mix is sold in dry quarts, and one cubic foot holds 25.71 of
-                them.
+                — bagged potting mix is sold in dry quarts, and one cubic foot holds 25.71 of them.
               </>
             ) : (
               '.'
@@ -115,25 +118,48 @@ export function SoilVolumeConverter({ toolSlug }: { toolSlug: string }) {
               columns={['Unit', 'Amount', 'What it is used for']}
               rows={VOLUME_UNITS.map((unit) => ({
                 key: unit,
-                cells: [
-                  UNIT_LABELS[unit].long,
-                  output.converted[unit],
-                  UNIT_LABELS[unit].note,
-                ],
+                cells: [UNIT_LABELS[unit].long, output.converted[unit], UNIT_LABELS[unit].note],
               }))}
             />
             <p className="text-ink/80 mt-4 text-sm">
               Weight: about {weight}
               <Estimate what="the bulk density of bagged growing medium" />, using{' '}
-              {SOIL_DENSITY.lowLbPerCuFt} to {SOIL_DENSITY.highLbPerCuFt} lb per cubic foot. The
-              low end is a dry peat-and-bark mix; the high end is the same mix wet, or one cut
-              with compost. Topsoil is far heavier again. A single figure would be wrong for
-              almost everyone, which is why this is a range.
+              {SOIL_DENSITY.lowLbPerCuFt} to {SOIL_DENSITY.highLbPerCuFt} lb per cubic foot. The low
+              end is a dry peat-and-bark mix; the high end is the same mix wet, or one cut with
+              compost. Topsoil is far heavier again. A single figure would be wrong for almost
+              everyone, which is why this is a range.
             </p>
           </>
         ) : null
       }
     >
+      <div className="col-span-2">
+        <p className="mb-2 text-sm font-semibold">Common bag and bucket sizes</p>
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              ['25', 'dryQuarts'],
+              ['50', 'dryQuarts'],
+              ['2', 'cubicFeet'],
+              ['5', 'usGallons'],
+              ['40', 'liters'],
+            ] as const
+          ).map(([amount, unit]) => (
+            <button
+              key={amount}
+              type="button"
+              aria-pressed={values.amount === amount && from === unit}
+              className="border-kale text-kale aria-pressed:bg-kale aria-pressed:text-paper rounded-full border px-3 text-sm"
+              onClick={() => {
+                setValue('from', unit);
+                setValue('amount', amount);
+              }}
+            >
+              {amount} {UNIT_LABELS[unit].short}
+            </button>
+          ))}
+        </div>
+      </div>
       <NumberField
         label="Amount"
         value={values.amount ?? ''}

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { plainHeadings } from './headings';
 import matter from 'gray-matter';
 
 export type ContentKind = 'tools' | 'crops' | 'blog';
@@ -60,6 +61,7 @@ export type ContentEntry = {
   frontmatter: Frontmatter;
   /** Words in the MDX body, excluding frontmatter, code fences and JSX tags. */
   wordCount: number;
+  headings: string[];
 };
 
 const CONTENT_ROOT = join(process.cwd(), 'content');
@@ -100,6 +102,7 @@ export function listContent(kind: ContentKind): ContentEntry[] {
         slug: file.replace(/\.mdx$/, ''),
         filePath,
         frontmatter,
+        headings: plainHeadings(parsed.content),
         wordCount: countWords(parsed.content) + faqWords,
       };
     })

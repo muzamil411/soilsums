@@ -22,7 +22,11 @@ export function UnitToggle({
   ];
 
   return (
-    <div role="group" aria-label="Units" className="border-kale inline-flex border-2">
+    <div
+      role="group"
+      aria-label="Units"
+      className="border-kale inline-flex shrink-0 border-2 whitespace-nowrap"
+    >
       {options.map((option) => {
         const active = option.value === units;
         return (
@@ -32,7 +36,7 @@ export function UnitToggle({
             onClick={() => onChange(option.value)}
             aria-pressed={active}
             title={option.full}
-            className={`px-3 py-1 text-sm ${
+            className={`px-2 py-1 text-sm sm:px-3 ${
               active ? 'bg-kale text-paper font-semibold' : 'text-ink'
             }`}
           >

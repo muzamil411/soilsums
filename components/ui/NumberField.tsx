@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
 /**
  * A numeric input.
@@ -18,6 +18,7 @@ export function NumberField({
   error,
   hint,
   placeholder,
+  displayPrecision,
 }: {
   label: string;
   value: string;
@@ -27,8 +28,15 @@ export function NumberField({
   error?: string;
   hint?: string;
   placeholder?: string;
+  /** Round long converted values only for display. Editing uses the full input. */
+  displayPrecision?: number;
 }) {
   const id = useId();
+  const [focused, setFocused] = useState(false);
+  const displayValue =
+    displayPrecision && !focused && /^\d+\.\d+$/.test(value)
+      ? String(Number(Number(value).toPrecision(displayPrecision)))
+      : value;
   const describedBy = [error ? `${id}-error` : null, hint ? `${id}-hint` : null]
     .filter(Boolean)
     .join(' ');
@@ -44,7 +52,9 @@ export function NumberField({
           type="text"
           inputMode="decimal"
           autoComplete="off"
-          value={value}
+          value={displayValue}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
           aria-invalid={error ? true : undefined}

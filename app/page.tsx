@@ -1,189 +1,203 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Metadata } from 'next';
-import { Container } from '@/components/layout/Container';
-import { SectionRule } from '@/components/ui/SectionRule';
+import { GardenSearch } from '@/components/layout/GardenSearch';
 import { SeedPacket } from '@/components/ui/SeedPacket';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { organizationSchema, websiteSchema } from '@/lib/seo/schema';
-import {
-  ToolCountWord,
-  toolCategories,
-  toolCountWord,
-  toolsByCategory,
-  type ToolCategory,
-} from '@/data/tools';
+import { toolCategories, publishedTools, toolCountWord, type ToolCategory } from '@/data/tools';
+import { publishedArticles } from '@/lib/content/blog';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'SoilSums — gardening calculators that give real numbers',
+  title: 'SoilSums | Free Gardening Calculators for Soil & Planting',
   description:
-    'Free calculators for raised bed soil, mulch, fertilizer, plant spacing, watering and planting dates. Imperial or metric, no sign-up needed.',
+    'Calculate soil volume, bags of potting mix, mulch, plant spacing and sowing dates. See the math, switch units and share a garden plan for free.',
   path: '/',
 });
-
-const categoryOrder: ToolCategory[] = [
-  'soil-and-beds',
-  'feeding-and-soil-health',
-  'timing-and-planning',
+const groups = Object.keys(toolCategories) as ToolCategory[];
+const shortcuts = [
+  ['Raised beds', 'raised-bed-soil-calculator'],
+  ['Pots & buckets', 'potting-soil-calculator'],
+  ['Convert soil units', 'soil-volume-converter'],
 ];
-
+const projects = [
+  [
+    'A new raised bed',
+    'Measure the inside of the frame. Work out how much soil you need before comparing bulk and bag prices.',
+    'What to fill the bed with',
+    '/blog/what-to-fill-raised-garden-beds-with/',
+    'Estimate the full cost',
+    '/tools/raised-bed-cost-calculator/',
+  ],
+  [
+    'A container garden',
+    'Check whether the pot label gives a trade size or a true capacity. Use the inside measurements if you are unsure.',
+    'Mix your own potting soil',
+    '/blog/how-to-make-potting-soil/',
+    'Size a pot or bucket',
+    '/tools/potting-soil-calculator/',
+  ],
+  [
+    'A seed tray',
+    'Start with the frost date for your own garden. Count back to a sowing window, then work out how many cells to fill.',
+    'Starting seeds indoors',
+    '/blog/how-to-start-seeds-indoors/',
+    'Plan your sowing dates',
+    '/tools/planting-date-calculator/',
+  ],
+] as const;
 export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteSchema()} />
       <JsonLd data={organizationSchema()} />
-
-      <Container className="pt-8 pb-2">
-        <h1 className="text-[2.125rem] sm:text-5xl">How much do you actually need?</h1>
-        <p className="mt-4 max-w-xl text-lg">
-          {ToolCountWord} gardening calculators for the questions you hit standing in the garden
-          centre with a phone in one hand. Soil for a raised bed, bags of mulch, pounds of
-          fertilizer, how many plants fit, when to sow. Answers in imperial or metric, with the
-          formula shown.
-        </p>
-
-        {/* A line rather than a panel of shortcuts. The four most-used tools
-            were repeated here as cards and again in the lists below, which cost
-            400px above the fold on a phone and pushed the first category
-            heading out of view. One sentence does the same job. */}
-        <p className="mt-4 max-w-xl">
-          Most people arrive for the{' '}
-          <Link href="/tools/raised-bed-soil-calculator/">raised bed soil calculator</Link> or the{' '}
-          <Link href="/tools/mulch-calculator/">mulch calculator</Link>. All {toolCountWord} are
-          below, grouped by the job you are doing.
-        </p>
-      </Container>
-
-      <Container>
-        {categoryOrder.map((category) => (
-          <section key={category}>
-            <SectionRule id={category}>{toolCategories[category].name}</SectionRule>
-            <p className="text-ink/80 -mt-3 mb-4 text-sm">{toolCategories[category].blurb}</p>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {toolsByCategory(category).map((tool) => (
-                <li key={tool.slug}>
-                  <SeedPacket
-                    no={tool.no}
-                    title={tool.name}
-                    href={tool.published ? `/tools/${tool.slug}/` : undefined}
-                  >
-                    {tool.summary}
-                  </SeedPacket>
-                </li>
+      <div className="garden-hero">
+        <div className="wide hero-grid">
+          <section className="relative z-10">
+            <p className="eyebrow">Free gardening calculators</p>
+            <h1>How much does your garden need?</h1>
+            <p className="mt-4 max-w-md text-base sm:text-lg">
+              Turn bed measurements into bags of soil, plan your planting dates or see how many
+              plants will fit.
+            </p>
+            <GardenSearch />
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+              {shortcuts.map(([label, slug]) => (
+                <Link key={slug} href={`/tools/${slug}/`}>
+                  {label}
+                </Link>
               ))}
+            </div>
+          </section>
+          <picture>
+            <source media="(max-width: 640px)" srcSet="/garden-small.webp" />
+            <Image
+              unoptimized
+              src="/garden.webp"
+              width={960}
+              height={640}
+              alt=""
+              fetchPriority="high"
+              loading="eager"
+              className="w-full"
+            />
+          </picture>
+        </div>
+      </div>
+      <div className="wide">
+        <nav
+          aria-label="Calculator categories"
+          className="jump flex flex-wrap items-center gap-x-6 gap-y-3 py-5"
+        >
+          <span className="eyebrow">{toolCountWord} calculators</span>
+          {groups.map((k) => (
+            <a key={k} href={'#' + k}>
+              {toolCategories[k].name} <span aria-hidden="true">↓</span>
+            </a>
+          ))}
+        </nav>
+        {groups.map((k) => (
+          <section className="catalog" key={k} id={k}>
+            <h2>{toolCategories[k].name}</h2>
+            <p className="text-ink/80 mt-1">{toolCategories[k].blurb}</p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {publishedTools
+                .filter((t) => t.category === k)
+                .map((t) => (
+                  <li key={t.slug}>
+                    <SeedPacket no={t.no} title={t.name} href={`/tools/${t.slug}/`}>
+                      {t.summary}
+                    </SeedPacket>
+                  </li>
+                ))}
             </ul>
           </section>
         ))}
-
-        <SectionRule>Growing a specific crop?</SectionRule>
-        <p className="max-w-xl">
-          Crop guides cover spacing, sowing dates, water, pH, a realistic yield range and the
-          problems that actually show up — each with the relevant calculators built into the page
-          and pre-filled.
-        </p>
-        <p className="mt-3">
-          <Link href="/crops/" className="font-semibold">
-            Browse the crop guides
-          </Link>
-        </p>
-
-        <SectionRule>From the notebook</SectionRule>
-        <p className="max-w-xl">
-          Longer reads on the things a calculator alone cannot settle: what to fill a bed with, how
-          to read a fertilizer label, when to start seeds indoors, how to fix a compost pile that
-          has stalled.
-        </p>
-        <p className="mt-3">
-          <Link href="/blog/" className="font-semibold">
-            Read the notebook
-          </Link>
-        </p>
-
-        <SectionRule>Before you start measuring</SectionRule>
-        <div className="prose-notebook">
-          <p>
-            Almost every wrong answer starts with a wrong measurement rather than wrong arithmetic.
-            Four things are worth getting right before you type anything in.
-          </p>
-          <ul>
-            <li>
-              <strong>Measure the inside of a bed, not the outside.</strong> A bed built from
-              two-inch lumber is four inches narrower inside than its outside dimensions suggest. On
-              a four-by-eight bed that is most of a bag of soil.
-            </li>
-            <li>
-              <strong>Decide the fill depth, not the wall height.</strong> Soil is normally filled
-              to an inch or two below the rim so watering does not wash it over the edge. Use the
-              depth you will actually fill to.
-            </li>
-            <li>
-              <strong>Know whether the bed has a bottom.</strong> A bed sitting on open soil can be
-              part-filled with coarse material or native soil underneath; a bed on a patio or with a
-              solid base needs the whole volume in bought mix.
-            </li>
-            <li>
-              <strong>Check the bag, not the brand.</strong> Bagged soil and compost come in one,
-              one and a half, two and three cubic foot bags, and mulch bags differ again. The bag
-              size is the number that decides how many bags you carry home.
-            </li>
-          </ul>
-          <p>
-            Expect to buy a little more than any calculator says. Fresh mixes settle as the organic
-            matter in them breaks down, so a bed filled level in April usually wants topping up by
-            the following spring. Ten per cent extra is a reasonable allowance for a raised bed, and
-            for mulch, which compacts as it weathers.
-          </p>
-        </div>
-
-        <SectionRule>How these calculators work</SectionRule>
-        <div className="prose-notebook">
-          <p>
-            All {toolCountWord} tools behave the same way, because the point is to get an answer and
-            move on.
-          </p>
-          <ul>
-            <li>
-              <strong>The result updates as you type.</strong> There is no submit button. If a value
-              does not make sense — a depth of zero, a negative length — the tool says so next to
-              the field instead of showing you a broken number.
-            </li>
-            <li>
-              <strong>Imperial or metric, your choice.</strong> Every tool has a unit toggle and
-              remembers which you picked, so it opens the way you left it next time.
-            </li>
-            <li>
-              <strong>The answer comes as a sentence.</strong> Not just &ldquo;32&rdquo;, but how
-              many bags that is, and what it comes to in cubic yards or liters, so you can check it
-              against what is stacked on the pallet.
-            </li>
-            <li>
-              <strong>Your numbers live in the page address.</strong> Copy the link and the result
-              travels with it — useful when one person is measuring and another is at the shop.
-            </li>
-            <li>
-              <strong>The formula is on the page.</strong> Each tool shows the arithmetic it used
-              with a worked example, so nothing is a black box and you can redo it by hand.
-            </li>
-          </ul>
-          <p>
-            Nothing is sent anywhere. The calculators run entirely in your browser, there is no
-            account, and the only thing stored on your device is your unit preference and any garden
-            plan you choose to save.
-          </p>
-        </div>
-
-        <SectionRule>Who makes these</SectionRule>
-        <p className="max-w-xl">
-          SoilSums is written and maintained by one gardener, Muzamil Ali. Every formula is shown on
-          the page it is used on, and every agronomic figure carries a source, so you can check the
-          work rather than trust it.
-        </p>
-        <p className="mt-3">
-          <Link href="/about/" className="font-semibold">
-            About SoilSums and how these are checked
-          </Link>
-        </p>
-      </Container>
+        <section className="catalog">
+          <h2>Plan a garden project</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {projects.map(([name, intro, read, post, action, tool]) => (
+              <div className="border-kale border-t-2 pt-4" key={name}>
+                <h3 className="text-xl">{name}</h3>
+                <p className="my-3 text-base">{intro}</p>
+                <Link className="block text-base" href={post}>
+                  {read}
+                </Link>
+                <Link className="mt-2 block text-base font-semibold" href={tool}>
+                  {action} →
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="catalog grid gap-8 md:grid-cols-2">
+          <div>
+            <h2>What are you growing?</h2>
+            <p className="my-4">
+              Find seed dates, plant spacing and harvest estimates in each crop guide. The
+              calculators open with your crop selected.
+            </p>
+            <div className="flex flex-wrap gap-4 text-base">
+              {['Tomato', 'Carrot', 'Pepper', 'Asparagus', 'Basil', 'Watermelon'].map((c) => (
+                <Link key={c} href={`/crops/${c.toLowerCase()}/`}>
+                  {c}
+                </Link>
+              ))}
+            </div>
+            <Link className="mt-5 inline-block font-semibold" href="/crops/">
+              All crop guides →
+            </Link>
+          </div>
+          <div>
+            <h2>Latest garden guides</h2>
+            <ol className="mt-4 space-y-2 text-base">
+              {publishedArticles()
+                .slice(0, 4)
+                .map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/blog/${a.slug}/`}>{a.title}</Link>
+                  </li>
+                ))}
+            </ol>
+            <Link className="mt-5 inline-block font-semibold" href="/blog/">
+              Browse by topic →
+            </Link>
+          </div>
+        </section>
+        <section className="catalog grid gap-8 md:grid-cols-2">
+          <div>
+            <h2>Before you measure</h2>
+            <p className="mt-3">
+              Use inside dimensions. If a bed measures 8 by 4 feet on the outside and its walls are
+              each 2 inches thick, subtract 4 inches from both measurements. Measure from the
+              existing soil up to the intended fill line.
+            </p>
+            <p className="mt-3">
+              Check the volume printed on the bag before rounding up. For example, a bed that needs
+              32 cubic feet takes 16 bags at 2 cubic feet each, or 22 at 1.5 cubic feet each.
+              Multiply by the number of beds before you round so leftover mix can fill the next one.
+            </p>
+          </div>
+          <div>
+            <h2>How the numbers work</h2>
+            <p className="mt-3">
+              Muzamil Ali builds the calculators and publishes worked examples alongside them.
+              Change a measurement to update your result, then copy a link to take to the store. The
+              calculations run in your browser.
+            </p>
+            <p className="mt-3">
+              A volume follows directly from your measurements. A yield, fertilizer rate or planting
+              window also depends on your soil, climate and variety. Check the assumptions on each
+              page and use your local soil test when planning amendments.
+            </p>
+            <div className="mt-4 flex gap-5 text-base">
+              <Link href="/data-sources/">Sources and methods</Link>
+              <Link href="/about/">About SoilSums</Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

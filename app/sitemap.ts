@@ -4,7 +4,7 @@ import type { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 import { absoluteUrl } from '@/lib/seo/site';
 import { publishedTools } from '@/data/tools';
-import { listPublished } from '@/lib/content/mdx';
+import { getContent, listPublished } from '@/lib/content/mdx';
 
 /**
  * Built at build time and contains published pages only. A tool, crop or
@@ -14,36 +14,36 @@ import { listPublished } from '@/lib/content/mdx';
  * least one published child, so an empty listing is never submitted to Google.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const modified = (value?: string) => (value ? new Date(value) : undefined);
   const crops = listPublished('crops');
   const articles = listPublished('blog');
 
   const entries: MetadataRoute.Sitemap = [
-    { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: absoluteUrl('/about/'), lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
-    { url: absoluteUrl('/contact/'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: absoluteUrl('/'), changeFrequency: 'weekly', priority: 1 },
+    { url: absoluteUrl('/about/'), changeFrequency: 'yearly', priority: 0.4 },
+    { url: absoluteUrl('/contact/'), changeFrequency: 'yearly', priority: 0.3 },
     {
       url: absoluteUrl('/data-sources/'),
-      lastModified: now,
+
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: absoluteUrl('/privacy-policy/'),
-      lastModified: now,
+
       changeFrequency: 'yearly',
       priority: 0.2,
     },
-    { url: absoluteUrl('/terms/'), lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
+    { url: absoluteUrl('/terms/'), changeFrequency: 'yearly', priority: 0.2 },
     {
       url: absoluteUrl('/disclaimer/'),
-      lastModified: now,
+
       changeFrequency: 'yearly',
       priority: 0.2,
     },
     {
       url: absoluteUrl('/cookie-policy/'),
-      lastModified: now,
+
       changeFrequency: 'yearly',
       priority: 0.2,
     },
@@ -52,14 +52,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (publishedTools.length > 0) {
     entries.push({
       url: absoluteUrl('/tools/'),
-      lastModified: now,
+
       changeFrequency: 'weekly',
       priority: 0.9,
     });
     for (const tool of publishedTools) {
       entries.push({
         url: absoluteUrl(`/tools/${tool.slug}/`),
-        lastModified: now,
+        lastModified: modified(getContent('tools', tool.slug)?.frontmatter.updated),
+
         changeFrequency: 'monthly',
         priority: 0.8,
       });
@@ -67,16 +68,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   if (crops.length > 0) {
+    entries.push({ url: absoluteUrl('/crops/herbs/') });
     entries.push({
       url: absoluteUrl('/crops/'),
-      lastModified: now,
+
       changeFrequency: 'weekly',
       priority: 0.7,
     });
     for (const crop of crops) {
       entries.push({
         url: absoluteUrl(`/crops/${crop.slug}/`),
-        lastModified: new Date(String(crop.frontmatter.updated ?? now)),
+        lastModified: modified(crop.frontmatter.updated),
         changeFrequency: 'monthly',
         priority: 0.6,
       });
@@ -86,14 +88,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (articles.length > 0) {
     entries.push({
       url: absoluteUrl('/blog/'),
-      lastModified: now,
+
       changeFrequency: 'weekly',
       priority: 0.7,
     });
     for (const article of articles) {
       entries.push({
         url: absoluteUrl(`/blog/${article.slug}/`),
-        lastModified: new Date(String(article.frontmatter.updated ?? now)),
+        lastModified: modified(article.frontmatter.updated ?? article.frontmatter.published),
         changeFrequency: 'monthly',
         priority: 0.6,
       });

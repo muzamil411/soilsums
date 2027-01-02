@@ -24,7 +24,7 @@ export async function generateMetadata({
   const { page } = await params;
   const first = page === '1';
   return pageMetadata({
-    title: first ? 'The notebook' : `The notebook, page ${page}`,
+    title: first ? 'Gardening guides' : `Gardening guides, page ${page}`,
     description: first
       ? 'Practical gardening guides from SoilSums — soil, fertilizer, compost, containers and planning.'
       : `Older articles from the SoilSums notebook — page ${page} of practical gardening guides.`,
@@ -50,11 +50,11 @@ export default async function BlogPaginatedPage({ params }: { params: Promise<{ 
     <Container className="py-8">
       <Breadcrumbs
         trail={[
-          { name: 'Notebook', href: '/blog/' },
+          { name: 'Gardening guides', href: '/blog/' },
           { name: `Page ${page}`, href: `/blog/page/${page}/` },
         ]}
       />
-      <h1 className="text-3xl sm:text-4xl">The notebook</h1>
+      <h1 className="text-3xl sm:text-4xl">Gardening guides</h1>
       <p className="text-ink/80 mt-2">
         Page {page} of {total}.
       </p>

@@ -6,7 +6,7 @@ import { NumberField } from '@/components/ui/NumberField';
 import { RadioGroup } from '@/components/ui/RadioGroup';
 import { ResultTable } from '@/components/ui/ResultTable';
 import { SelectField } from '@/components/ui/SelectField';
-import { useToolState, type FieldKind } from '@/lib/hooks/useToolState';
+import { convertFieldForUnits, useToolState, type FieldKind } from '@/lib/hooks/useToolState';
 import {
   calculateCompostRatio,
   type AmountMode,
@@ -98,7 +98,16 @@ export function CompostRatioCalculator({ toolSlug }: { toolSlug: string }) {
     <CalculatorFrame
       toolSlug={toolSlug}
       units={units}
-      onUnitsChange={setUnits}
+      onUnitsChange={(next) => {
+        if (next === units) return;
+        const kind = mode === 'weight' ? 'mass' : 'liquid-volume';
+        const converted = entries.map((e) => ({
+          ...e,
+          amount: Number(convertFieldForUnits(String(e.amount), kind, next)),
+        }));
+        setUnits(next);
+        setValue('pile', encode(converted));
+      }}
       shareUrl={shareUrl}
       onReset={reset}
       resultFirst
@@ -184,6 +193,31 @@ export function CompostRatioCalculator({ toolSlug }: { toolSlug: string }) {
         />
       </div>
 
+      {mode === 'volume' && (
+        <div className="col-span-2 text-sm">
+          <p className="font-semibold">Compare compost proportions by volume</p>
+          <p className="mt-1">
+            Choose an example to replace the mix below. Use the same container for each scoop and
+            adjust the amounts to match your pile.
+          </p>
+          <div className="my-2 flex flex-wrap gap-2">
+            {[
+              { label: '3 leaves + 1 grass', pile: 'dry-leaves:3|grass-clippings:1' },
+              { label: '2 leaves + 1 scraps', pile: 'dry-leaves:2|vegetable-scraps:1' },
+              { label: '1 straw + 1 grass', pile: 'straw:1|grass-clippings:1' },
+            ].map((example) => (
+              <button
+                key={example.pile}
+                type="button"
+                className="border-kale text-kale hover:bg-paper rounded-lg border px-3 font-semibold"
+                onClick={() => setValue('pile', example.pile)}
+              >
+                {example.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="col-span-2 space-y-4">
         {entries.map((entry, index) => (
           <div key={index} className="border-ink/20 border-t pt-4 first:border-t-0 first:pt-0">
@@ -203,6 +237,7 @@ export function CompostRatioCalculator({ toolSlug }: { toolSlug: string }) {
               />
               <NumberField
                 label="Amount"
+                displayPrecision={5}
                 value={Number.isFinite(entry.amount) ? String(entry.amount) : ''}
                 onChange={(value) =>
                   update(index, { amount: value === '' ? Number.NaN : Number(value) })

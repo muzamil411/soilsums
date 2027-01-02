@@ -10,7 +10,6 @@ import { crops, type CropType } from '@/data/crops';
 import { listPublished } from '@/lib/content/mdx';
 
 const published = listPublished('crops').filter((entry) => cropContent[entry.slug] !== undefined);
-const publishedSlugs = new Set(published.map((entry) => entry.slug));
 
 export const metadata: Metadata = pageMetadata({
   title: 'Vegetable and herb growing guides',
@@ -31,8 +30,6 @@ const GROUPS: { type: CropType; name: string; blurb: string }[] = [
 ];
 
 export default function CropsIndexPage() {
-  const waiting = crops.filter((crop) => !publishedSlugs.has(crop.slug));
-
   return (
     <Container className="py-8">
       <Breadcrumbs trail={[{ name: 'Crops', href: '/crops/' }]} />
@@ -67,23 +64,15 @@ export default function CropsIndexPage() {
         );
       })}
 
-      {waiting.length > 0 ? (
-        <>
-          <SectionRule>Still being written</SectionRule>
-          <p className="max-w-xl">
-            These crops have their spacing, timing and yield figures in the calculators already —
-            they just do not have a written guide yet, and a page with a data table and no guidance
-            would not be worth reading. They appear above as each one is finished.
-          </p>
-          <p className="text-ink/80 mt-3">{waiting.map((crop) => crop.name).join(', ')}.</p>
-        </>
-      ) : null}
-
-      <SectionRule>Meanwhile</SectionRule>
+      <SectionRule>Plan a mixed garden</SectionRule>
+      <p className="mb-4">
+        <Link href="/crops/herbs/">Compare herbs by water needs</Link> before choosing which ones to
+        grow together.
+      </p>
       <ul className="space-y-2">
         <li>
           <Link href="/tools/plant-spacing-calculator/">The plant spacing calculator</Link> has all
-          thirty crops in its dropdown
+          {crops.length} crops in its dropdown
         </li>
         <li>
           <Link href="/tools/planting-date-calculator/">The planting date calculator</Link> works
@@ -94,7 +83,8 @@ export default function CropsIndexPage() {
           range for whatever you are planning
         </li>
         <li>
-          <Link href="/blog/">The notebook</Link> covers the groundwork that applies to every crop
+          <Link href="/blog/">Gardening guides</Link> covers the groundwork that applies to every
+          crop
         </li>
       </ul>
     </Container>

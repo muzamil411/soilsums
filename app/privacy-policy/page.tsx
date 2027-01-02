@@ -45,8 +45,9 @@ export default function PrivacyPolicyPage() {
 
         <h2>Information the calculators handle</h2>
         <p>
-          The numbers you type into a calculator are processed in your browser and are never sent to
-          us. Two details are worth knowing:
+          Calculations and site searches run in your browser. Search terms stay on the page.
+          Reloading or sharing a calculator link can send the inputs in its address to our hosting
+          provider.
         </p>
         <ul>
           <li>
@@ -64,16 +65,16 @@ export default function PrivacyPolicyPage() {
 
         <h2>Information collected automatically</h2>
         <p>
-          The site is served as static files by a hosting provider (Cloudflare Pages). Like any web
-          host, it processes the technical information your browser sends with each request — IP
-          address, user agent, the page requested and the time — to deliver the page and to protect
-          against abuse. We do not maintain our own analytics logs of this.
+          Cloudflare Workers serves the site as static files. Like any web host, it processes the
+          technical information your browser sends with each request — IP address, user agent, the
+          page requested and the time — to deliver the page and to protect against abuse. We do not
+          maintain our own analytics logs of this.
         </p>
 
         <h2>Advertising and cookies</h2>
         <p>
-          SoilSums is funded by advertising provided through <strong>Google AdSense</strong>. When
-          Google AdSense advertising is active on the site, the following applies:
+          SoilSums may show ads through <strong>Google AdSense</strong>. When Google AdSense
+          advertising is active on the site, the following applies:
         </p>
         <ul>
           <li>

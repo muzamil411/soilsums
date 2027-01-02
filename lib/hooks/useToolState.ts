@@ -120,6 +120,8 @@ export type ToolStateOptions = {
    * switches, and resets all carry the marker.
    */
   readonly alwaysIncludeParams?: string[];
+  /** Derived preset defaults for a link that specifies only the selection. */
+  readonly selectionDefaults?: (values: ToolValues, units: UnitSystem) => ToolValues;
 };
 
 export type ToolState = {
@@ -203,6 +205,7 @@ export function useToolState(options: ToolStateOptions): ToolState {
     kinds,
     migrateSearchValues,
     alwaysIncludeParams,
+    selectionDefaults,
   } = options;
   const [units, setUnitsPreference] = useUnits();
   const search = useCapturedBrowserValue(readInitialSearch);
@@ -252,8 +255,15 @@ export function useToolState(options: ToolStateOptions): ToolState {
 
   /** Only the fields the reader or the shared link actually set. */
   const explicit = useMemo(
-    () => ({ ...(ignoreSearch ? {} : fromSearch.values), ...edits }),
-    [ignoreSearch, fromSearch, edits],
+    () =>
+      ignoreSearch
+        ? edits
+        : {
+            ...selectionDefaults?.(fromSearch.values, effectiveUnits),
+            ...fromSearch.values,
+            ...edits,
+          },
+    [ignoreSearch, fromSearch, edits, selectionDefaults, effectiveUnits],
   );
 
   const values = useMemo(() => ({ ...defaults, ...explicit }), [defaults, explicit]);

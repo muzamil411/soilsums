@@ -1,3 +1,5 @@
+import { sectionId } from '@/lib/content/headings';
+import { PotProfile } from '@/components/tools/PotProfile';
 import type { MDXComponents } from 'mdx/types';
 import Link from 'next/link';
 import { Callout } from '@/components/ui/Callout';
@@ -41,6 +43,11 @@ import { isDraftContentHref } from '@/lib/content/draft-links';
  */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    h2: ({ children, ...props }) => (
+      <h2 id={typeof children === 'string' ? sectionId(children) : undefined} {...props}>
+        {children}
+      </h2>
+    ),
     a: ({ href, children, ...props }) => {
       const target = typeof href === 'string' ? href : '';
 
@@ -72,6 +79,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     Callout,
     Figure,
+    PotProfile,
     // The lime timing figure, read from data/lime-rates.ts wherever prose
     // states it. See lib/content/lime-timing.ts for why.
     LimeMonths,

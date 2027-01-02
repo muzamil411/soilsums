@@ -8,8 +8,8 @@
  * United States is sold by the DRY quart, which is 67.200625 cubic inches —
  * one cubic foot is 25.71 of them. The liquid quart shares the name and is
  * 57.75 cubic inches, so a cubic foot is 29.92 of those. Convert a 25 quart
- * bag with the liquid figure and you get 0.84 cubic feet instead of 0.97, a
- * 16% error in the direction of buying too little.
+ * bag with the liquid figure and you get 0.84 cubic feet instead of 0.97, understating
+ * the volume in the bag and risking buying too much.
  *
  * Weight is reported as a range rather than a figure. Bulk density of a
  * growing medium varies with what is in it and how wet it is — a dry
@@ -58,7 +58,7 @@ export const UNIT_LABELS: Record<VolumeUnit, { short: string; long: string; note
   liquidQuarts: {
     short: 'liq qt',
     long: 'US liquid quarts',
-    note: 'The kitchen quart — 16% larger than a dry quart',
+    note: 'The kitchen quart is smaller than a US dry quart',
   },
   usGallons: { short: 'gal', long: 'US gallons', note: 'Buckets, and most watering maths' },
   cubicFeet: { short: 'cu ft', long: 'Cubic feet', note: 'Bagged bulk soil, compost and mulch' },

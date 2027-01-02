@@ -161,3 +161,11 @@ describe('buildQuery version marker', () => {
     expect(query.get('s')).toBeNull();
   });
 });
+
+it('keeps volume units distinct from the selected display system, including legacy links', () => {
+  const map = { from: 'from', amount: 'a' };
+  const values = { from: 'cubicFeet', amount: '2' };
+  const q = buildQuery({ values, defaults: {}, params: map, units: 'metric', includeAll: true });
+  expect(parseQuery(q.toString(), map)).toEqual({ values, units: 'metric' });
+  expect(parseQuery('a=2&u=cubicFeet', map).values).toEqual(values);
+});

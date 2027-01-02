@@ -117,7 +117,7 @@ export function CalculatorFrame({
 
   return (
     <div className="panel">
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold">{inputsLabel}</p>
         <UnitToggle units={units} onChange={onUnitsChange} />
       </div>

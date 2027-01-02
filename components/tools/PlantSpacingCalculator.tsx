@@ -45,12 +45,28 @@ const METRIC = {
   rowSpacing: '30',
 };
 
+function spacingDefaults(
+  values: Record<string, string>,
+  units: 'metric' | 'imperial',
+): Record<string, string> {
+  const crop = getCrop(values.crop ?? '');
+  if (!crop || !spacingConfirmed(crop)) return {};
+  const scale = units === 'imperial' ? 1 : 2.54;
+  const plant = spacingFor(crop.spacingInches);
+  const row = crop.rowSpacingInches === null ? plant : spacingFor(crop.rowSpacingInches);
+  return {
+    plantSpacing: String(Number((plant * scale).toFixed(5))),
+    rowSpacing: String(Number((row * scale).toFixed(5))),
+  };
+}
 export function PlantSpacingCalculator({ toolSlug }: { toolSlug: string }) {
   const { values, units, setValue, setUnits, reset, shareUrl } = useToolState({
     imperialDefaults: IMPERIAL,
     metricDefaults: METRIC,
     params: PARAMS,
     kinds: KINDS,
+    selectionDefaults: spacingDefaults,
+    alwaysIncludeParams: ['ps', 'rs'],
   });
 
   const imperial = units === 'imperial';
@@ -59,14 +75,8 @@ export function PlantSpacingCalculator({ toolSlug }: { toolSlug: string }) {
   // Picking a crop fills its published spacing in; both fields stay editable.
   function applyCrop(slug: string) {
     setValue('crop', slug);
-    const crop = crops.find((candidate) => candidate.slug === slug);
-    if (!crop) return;
-    const scale = imperial ? 1 : 2.54;
-    const plantInches = spacingFor(crop.spacingInches);
-    const rowInches =
-      crop.rowSpacingInches === null ? plantInches : spacingFor(crop.rowSpacingInches);
-    setValue('plantSpacing', String(Math.round(plantInches * scale * 10) / 10));
-    setValue('rowSpacing', String(Math.round(rowInches * scale * 10) / 10));
+    for (const [key, value] of Object.entries(spacingDefaults({ crop: slug }, units)))
+      setValue(key, value);
   }
 
   const result = useMemo(

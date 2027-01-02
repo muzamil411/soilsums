@@ -7,10 +7,11 @@ import { SectionRule } from '@/components/ui/SectionRule';
 import { FaqList } from '@/components/ui/FaqList';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { GuideContents } from '@/components/blog/GuideContents';
 import { AuthorBox } from '@/components/blog/AuthorBox';
 import { articleContent } from '@/content/blog/registry';
 import { getContent, isPublishable, listPublished } from '@/lib/content/mdx';
-import { publishedArticles } from '@/lib/content/blog';
+import { guideTopic, publishedArticles } from '@/lib/content/blog';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { articleSchema, howToSchema } from '@/lib/seo/schema';
 import { getTool } from '@/data/tools';
@@ -66,9 +67,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       Boolean(tool && tool.published && isPublishable('tools', tool.slug)),
     );
 
-  // Other published articles, so a reader is never at a dead end.
+  const named = Array.isArray(entry.frontmatter.articles)
+    ? (entry.frontmatter.articles as string[])
+    : [];
   const others = publishedArticles()
-    .filter((article) => article.slug !== slug)
+    .filter(
+      (a) => a.slug !== slug && (named.includes(a.slug) || guideTopic(a.slug) === guideTopic(slug)),
+    )
+    .sort((a, b) => Number(named.includes(b.slug)) - Number(named.includes(a.slug)))
     .slice(0, 4);
 
   return (
@@ -96,7 +102,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <Container className="pt-3 pb-8">
         <Breadcrumbs
           trail={[
-            { name: 'Notebook', href: '/blog/' },
+            { name: 'Gardening guides', href: '/blog/' },
             { name: entry.frontmatter.title, href: `/blog/${slug}/` },
           ]}
         />
@@ -117,6 +123,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </p>
           <p className="text-ink/80 mt-3 max-w-prose text-lg">{entry.frontmatter.description}</p>
 
+          <GuideContents headings={entry.headings} faqs={faqs} />
           <div className="prose-notebook mt-8">
             <Content />
           </div>
@@ -144,7 +151,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         {others.length > 0 ? (
           <>
-            <SectionRule>More from the notebook</SectionRule>
+            <SectionRule>Related guides</SectionRule>
             <ul className="space-y-2">
               {others.map((article) => (
                 <li key={article.slug}>

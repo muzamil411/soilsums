@@ -118,3 +118,34 @@ describe('calculatePottingSoil', () => {
     expect(Number.isFinite(result.cubicFeet)).toBe(true);
   });
 });
+
+describe('known capacity and tapered pots', () => {
+  it('calculates the bucket in dry units, rounding once for the order', () => {
+    const fill = value(
+      calculatePottingSoil({ ...base, shape: 'capacity', capacity: 5, quantity: 4, bagSize: 25 }),
+    );
+    expect(fill.dryQuartsPerContainer).toBeCloseTo(17.19, 2);
+    expect(fill.liquidQuarts).toBe(80);
+    expect(fill.bags).toBe(3);
+    const metric = value(
+      calculatePottingSoil({
+        ...base,
+        shape: 'capacity',
+        units: 'metric',
+        capacity: 18.92705892,
+        quantity: 4,
+      }),
+    );
+    expect(metric.cubicFeet).toBe(fill.cubicFeet);
+  });
+  it('agrees with a cylinder for parallel sides and accounts for taper', () => {
+    const tapered = { ...base, shape: 'tapered', baseWidth: 12 } as const;
+    expect(value(calculatePottingSoil(tapered))).toEqual(value(calculatePottingSoil(base)));
+    expect(value(calculatePottingSoil({ ...tapered, baseWidth: 6 })).cubicFeet).toBeCloseTo(
+      (Math.PI * 10 * 252) / (12 * 1728),
+      4,
+    );
+    expect(calculatePottingSoil({ ...tapered, baseWidth: 0 }).ok).toBe(false);
+    expect(calculatePottingSoil({ ...base, shape: 'capacity', capacity: -5 }).ok).toBe(false);
+  });
+});

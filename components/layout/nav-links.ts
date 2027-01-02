@@ -1,10 +1,11 @@
 export type NavLink = { href: string; label: string };
 
 export const navLinks: readonly NavLink[] = [
-  { href: '/tools/', label: 'Tools' },
-  { href: '/crops/', label: 'Crops' },
-  { href: '/blog/', label: 'Notebook' },
+  { href: '/tools/', label: 'Calculators' },
+  { href: '/crops/', label: 'Crop guides' },
+  { href: '/blog/', label: 'Gardening guides' },
   { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 export const footerLinks: readonly NavLink[] = [

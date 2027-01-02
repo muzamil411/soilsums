@@ -63,7 +63,8 @@ export function CropCalculators({ crop }: { crop: Crop }) {
   // A ranged spacing feeds the calculator at its wide end, and a crop with no
   // published row figure falls back to its in-row spacing on a square grid.
   const plantInches = spacingFor(crop.spacingInches);
-  const rowInches = crop.rowSpacingInches === null ? plantInches : spacingFor(crop.rowSpacingInches);
+  const rowInches =
+    crop.rowSpacingInches === null ? plantInches : spacingFor(crop.rowSpacingInches);
 
   const spacing = useMemo(
     () =>
@@ -71,8 +72,8 @@ export function CropCalculators({ crop }: { crop: Crop }) {
         units,
         bedLength: toNumber(bedLength),
         bedWidth: toNumber(bedWidth),
-        plantSpacing: imperial ? plantInches : Math.round(inchesToCentimeters(plantInches)),
-        rowSpacing: imperial ? rowInches : Math.round(inchesToCentimeters(rowInches)),
+        plantSpacing: imperial ? plantInches : inchesToCentimeters(plantInches),
+        rowSpacing: imperial ? rowInches : inchesToCentimeters(rowInches),
         layout: 'square',
       }),
     [units, imperial, bedLength, bedWidth, plantInches, rowInches],
@@ -149,7 +150,7 @@ export function CropCalculators({ crop }: { crop: Crop }) {
                   {spacing.value.limit.explanation}
                   {spacing.value.limit.suggestion ? ` ${spacing.value.limit.suggestion}` : ''}{' '}
                   <Link
-                    href={`/tools/plant-spacing-calculator/?c=${crop.slug}`}
+                    href={`/tools/plant-spacing-calculator/?c=${crop.slug}&l=${encodeURIComponent(bedLength)}&w=${encodeURIComponent(bedWidth)}&u=${units}&la=triangular`}
                     className="text-kale underline decoration-1"
                   >
                     Try staggered rows
@@ -217,7 +218,7 @@ export function CropCalculators({ crop }: { crop: Crop }) {
               <p>
                 Enter your frost date for {lowerName} sowing dates, or use the{' '}
                 <Link
-                  href={`/tools/planting-date-calculator/?c=${crop.slug}`}
+                  href={`/tools/planting-date-calculator/?c=${crop.slug}&lf=${encodeURIComponent(frostDate)}`}
                   className="font-semibold"
                 >
                   full planting date calculator

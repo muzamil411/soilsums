@@ -92,6 +92,20 @@ function routeOf(file: string): string {
   return `/${dir}`.replace(/\/+/g, '/');
 }
 
+// Use --rendered only after a successful fresh production build. A source-only
+// count omits lists populated from data, such as the homepage tool directory.
+function renderedWords(route: string) {
+  const html = readFileSync(join(process.cwd(), 'out', route, 'index.html'), 'utf8');
+  const main = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(html)?.[1];
+  if (!main) throw new Error(`Missing main content on ${route}`);
+  return countWords(
+    main
+      .replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&(?:[a-z]+|#\w+);/gi, ' '),
+  );
+}
+
 const rows: Row[] = [];
 
 // React-authored pages.
@@ -102,7 +116,7 @@ for (const file of walk(join(process.cwd(), 'app')).sort()) {
   rows.push({
     page: route,
     source: relative(process.cwd(), file),
-    words: tsxWords(source),
+    words: process.argv.includes('--rendered') ? renderedWords(route) : tsxWords(source),
     minimum: EXEMPT_FROM_WORD_MINIMUM.has(route) ? 0 : MINIMUMS.page,
     draft: false,
     title: readMeta(source, 'title'),

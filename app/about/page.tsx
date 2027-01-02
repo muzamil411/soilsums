@@ -103,9 +103,9 @@ export default function AboutPage() {
 
         <h2>How the site is paid for</h2>
         <p>
-          SoilSums is free and needs no account. It is funded by advertising, which is kept out of
-          the calculators themselves — you will not find an ad between an input field and its
-          result. What data advertising involves is set out in the{' '}
+          SoilSums is free and needs no account. It may carry advertising. We keep ads outside the
+          calculators themselves — you will not find an ad between an input field and its result.
+          What data advertising involves is set out in the{' '}
           <Link href="/privacy-policy/">privacy policy</Link> and the{' '}
           <Link href="/cookie-policy/">cookie policy</Link>.
         </p>

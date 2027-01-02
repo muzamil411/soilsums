@@ -50,3 +50,20 @@ export function articlePage(page: number): ArticleSummary[] {
   const start = (page - 1) * ARTICLES_PER_PAGE;
   return all.slice(start, start + ARTICLES_PER_PAGE);
 }
+
+export const topics = [
+  'Soil & compost',
+  'Lawns',
+  'Seeds & harvests',
+  'Houseplants',
+  'Seasonal care',
+] as const;
+export function guideTopic(slug: string): (typeof topics)[number] {
+  if (/^how-to-care-for-|fungus-gnats/.test(slug)) return 'Houseplants';
+  if (/lawn|grass/.test(slug)) return 'Lawns';
+  if (/soil|compost|perlite|dirt|nitrogen|wood-ash|fertilizer|raised-garden/.test(slug))
+    return 'Soil & compost';
+  if (/harvest|seeds|seedlings|onions|store-potatoes|dry-herbs|companion-planting/.test(slug))
+    return 'Seeds & harvests';
+  return 'Seasonal care';
+}

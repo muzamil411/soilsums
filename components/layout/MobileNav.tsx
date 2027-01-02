@@ -8,13 +8,13 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="sm:hidden">
+    <div className="md:hidden">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        className="border-paper text-paper border px-3 py-1 text-sm font-semibold"
+        className="border-paper text-paper rounded-full border px-4 py-2 text-sm font-semibold"
       >
         {open ? 'Close' : 'Menu'}
       </button>
